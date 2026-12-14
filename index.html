@@ -121,6 +121,25 @@ footer{background:#0a1f55;color:#c3cdea}footer b{color:#fff}
 .seg [data-s="Reservado"].on{background:#e9a21b;border-color:#e9a21b;color:#1a1002}
 .seg [data-s="Disponível"].on{color:#fff}
 .aviso{color:var(--mu);font-size:13px;margin:-12px 0 20px}
+/* anúncio do carro */
+.card{cursor:pointer}.card .gal{cursor:zoom-in}
+.more{display:block;width:100%;margin-bottom:8px;background:none;border:1px solid var(--ln);border-radius:10px;min-height:42px;font-weight:700;color:var(--ac);cursor:pointer}
+.ad{position:fixed;inset:0;z-index:80;background:rgba(5,12,32,.78);display:grid;place-items:center;padding:14px;animation:fi .2s ease}
+@keyframes fi{from{opacity:0}}
+.adb{position:relative;background:var(--s1);border-radius:16px;width:min(980px,100%);max-height:calc(100svh - 28px);overflow:auto;display:grid}
+@media(min-width:840px){.adb{grid-template-columns:1.45fr 1fr}}
+.adg{position:relative;background:#0a1f55;min-width:0;align-self:start}
+.adg .big{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#000}
+.adn{position:absolute;top:calc(50% - 40px);width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:var(--az);font:700 26px/1 var(--b);cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.adn.p{left:10px}.adn.n{right:10px}
+.adc{position:absolute;left:10px;top:10px;background:rgba(0,0,0,.65);color:#fff;border-radius:99px;padding:3px 12px;font-size:13px}
+.adt{display:flex;gap:8px;padding:10px;overflow-x:auto}
+.adt img{flex:0 0 84px;height:63px;object-fit:cover;border-radius:8px;opacity:.5;cursor:pointer;border:2px solid transparent}.adt img.on{opacity:1;border-color:#fff}
+.adi{padding:22px;display:grid;gap:12px;align-content:start}
+.adi h3{font:900 40px/1 var(--d);text-transform:uppercase}
+.adi .pr{margin:0}
+.ft{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ft div{background:var(--s2);border-radius:10px;padding:8px 12px}.ft span{display:block;font-size:12px;color:var(--mu)}
+.adx{position:absolute;right:10px;top:10px;z-index:3;width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:var(--tx);font:700 22px/1 var(--b);cursor:pointer}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.ln>span,.fade,.m,.card{opacity:1;transform:none}.curtain{display:none}}
 </style>
 </head>
@@ -141,7 +160,7 @@ footer{background:#0a1f55;color:#c3cdea}footer b{color:#fff}
   </header>
   <section id="estoque"><div class="wrap">
     <h2>Estoque</h2>
-    <p class="aviso">Fotos das nossas publicações. Consulte disponibilidade e preço no WhatsApp.</p>
+    <p class="aviso">Preços, anos e km ilustrativos (referência FIPE). Toque no carro para ver todas as fotos e confirme no WhatsApp.</p>
     <div class="fl" id="cats"></div>
     <div class="fl">
       <select id="fy" aria-label="Ano"><option value="0">Qualquer ano</option><option value="2022">2022 ou mais novo</option><option value="2019">2019 ou mais novo</option><option value="2015">2015 ou mais novo</option></select>
@@ -176,15 +195,16 @@ const ph=t=>'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.
 const toast=m=>{const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.append(t);setTimeout(()=>t.remove(),2200)};
 const sure=(b,fn)=>{if(b.dataset.ok){fn();return}b.dataset.ok=1;const t=b.textContent,c=b.style.cssText;b.textContent='Toque de novo para confirmar';b.style.cssText='background:var(--rd);border-color:var(--rd);color:#fff';setTimeout(()=>{delete b.dataset.ok;b.textContent=t;b.style.cssText=c},4000)};
 
-let S={name:'Santa Clara Veículos',address:'Av. Prefeito Tuany Toledo, 632 - Nossa Sra. Aparecida, Pouso Alegre - MG, 37550-000',hours:'Segunda a sexta: 8h às 17h · Sábado: 8h às 13h',whatsapp:'5535992157219',promo:'Compra · Venda · Troca · Financiamento'};
+let S={name:'Santa Clara Veículos',address:'Av. Prefeito Tuany Toledo, 632 - Nossa Sra. Aparecida, Pouso Alegre - MG, 37550-000',hours:'Segunda a sexta: 8h às 17h · Sábado: 8h às 13h',whatsapp:'5535992396677',promo:'Compra · Venda · Troca · Financiamento'};
 /* Veículos e fotos das publicações da loja no Instagram (@santa_clara_veiculos). Ano, km e preço: confirme com a loja e preencha no painel. */
-let DEMO=[{id:1,brand:'Chevrolet',model:'Tracker',version:'',year:null,km:null,gearbox:'Automático',fuel:'Flex',category:'SUV',price:null,details:'Aceita troca e financiamento',photos:['img/tracker-1.jpg','img/tracker-2.jpg','img/tracker-3.jpg'],status:'Disponível'},
-{id:2,brand:'Volkswagen',model:'Polo',version:'',year:null,km:null,gearbox:'',fuel:'Flex',category:'Hatch',price:null,details:'Aceita troca e financiamento',photos:['img/polo-1.jpg','img/polo-2.jpg'],status:'Disponível'},
-{id:3,brand:'Toyota',model:'Corolla',version:'',year:null,km:null,gearbox:'Automático',fuel:'Flex',category:'Sedan',price:null,details:'Aceita troca e financiamento',photos:['img/corolla-1.jpg'],status:'Disponível'},
-{id:4,brand:'Volkswagen',model:'Jetta GLI',version:'2.0 TSI',year:null,km:null,gearbox:'Automático',fuel:'Gasolina',category:'Sedan',price:null,details:'Aceita troca e financiamento',photos:['img/jetta-gli-1.jpg'],status:'Disponível'},
-{id:5,brand:'BMW',model:'G 310 GS',version:'Rallye',year:null,km:null,gearbox:'Manual',fuel:'Gasolina',category:'Moto',price:null,details:'Aceita troca e financiamento',photos:['img/g310gs-1.jpg'],status:'Disponível'}];
+/* Ano, km e preço ILUSTRATIVOS, próximos da tabela FIPE. Troque pelos valores reais no painel ou aqui. */
+let DEMO=[{id:1,brand:'Chevrolet',model:'Tracker',version:'Premier 1.2 Turbo',year:2023,km:36000,gearbox:'Automático',fuel:'Flex',category:'SUV',price:134900,details:'SUV completo · Aceita troca e financiamento',photos:['img/tracker-1.jpg','img/tracker-2.jpg','img/tracker-3.jpg'],status:'Disponível'},
+{id:2,brand:'Volkswagen',model:'Polo',version:'Comfortline 1.0 TSI',year:2024,km:21000,gearbox:'Automático',fuel:'Flex',category:'Hatch',price:92900,details:'Aceita troca e financiamento',photos:['img/polo-1.jpg','img/polo-2.jpg'],status:'Disponível'},
+{id:3,brand:'Toyota',model:'Corolla',version:'XEi 2.0',year:2021,km:58000,gearbox:'CVT',fuel:'Flex',category:'Sedan',price:114900,details:'Aceita troca e financiamento',photos:['img/corolla-1.jpg'],status:'Disponível'},
+{id:4,brand:'Volkswagen',model:'Jetta GLI',version:'2.0 TSI',year:2020,km:47000,gearbox:'Automático',fuel:'Gasolina',category:'Sedan',price:149900,details:'Aceita troca e financiamento',photos:['img/jetta-gli-1.jpg'],status:'Disponível'},
+{id:5,brand:'BMW',model:'G 310 GS',version:'Rallye',year:2023,km:9000,gearbox:'Manual',fuel:'Gasolina',category:'Moto',price:32900,details:'Aceita troca e financiamento',photos:['img/g310gs-1.jpg'],status:'Disponível'}];
 const LS={get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-DEMO=LS.get('demo_v3',DEMO);S={...S,...LS.get('demo_s2',{})};
+DEMO=LS.get('demo_v4',DEMO);S={...S,...LS.get('demo_s3',{})};
 
 /* ===== dados ===== */
 const api={
@@ -194,14 +214,14 @@ const api={
   if(!all)q=q.in('status',['Disponível','Reservado']);
   const{data,error}=await q;if(error)throw error;return data;},
  async settings(){if(!sb)return S;const{data}=await sb.from('store_settings').select('*').eq('id',1).single();return data||S;},
- async saveSettings(o){if(!sb){S={...S,...o};LS.set('demo_s2',S);return}const{error}=await sb.from('store_settings').update(o).eq('id',1);if(error)throw error},
+ async saveSettings(o){if(!sb){S={...S,...o};LS.set('demo_s3',S);return}const{error}=await sb.from('store_settings').update(o).eq('id',1);if(error)throw error},
  async save(v){
-  if(!sb){if(v.id)DEMO=DEMO.map(x=>x.id==v.id?{...x,...v}:x);else DEMO.unshift({...v,id:Date.now(),status:'Disponível'});LS.set('demo_v3',DEMO);return}
+  if(!sb){if(v.id)DEMO=DEMO.map(x=>x.id==v.id?{...x,...v}:x);else DEMO.unshift({...v,id:Date.now(),status:'Disponível'});LS.set('demo_v4',DEMO);return}
   const{error}=v.id?await sb.from('vehicles').update(v).eq('id',v.id):await sb.from('vehicles').insert(v);if(error)throw error},
  async status(id,s){const p={status:s,sold_at:s==='Vendido'?new Date().toISOString():null};
-  if(!sb){DEMO=DEMO.map(x=>x.id==id?{...x,...p}:x);LS.set('demo_v3',DEMO);return}
+  if(!sb){DEMO=DEMO.map(x=>x.id==id?{...x,...p}:x);LS.set('demo_v4',DEMO);return}
   const{error}=await sb.from('vehicles').update(p).eq('id',id);if(error)throw error},
- async del(id){if(!sb){DEMO=DEMO.filter(x=>x.id!=id);LS.set('demo_v3',DEMO);return}const{error}=await sb.from('vehicles').delete().eq('id',id);if(error)throw error},
+ async del(id){if(!sb){DEMO=DEMO.filter(x=>x.id!=id);LS.set('demo_v4',DEMO);return}const{error}=await sb.from('vehicles').delete().eq('id',id);if(error)throw error},
  async appts(){if(!sb)return LS.get('demo_ag',[]);const{data,error}=await sb.from('appointments').select('*').order('starts_at');if(error)throw error;return data},
  async addAppt(a){if(!sb){LS.set('demo_ag',[...LS.get('demo_ag',[]),{...a,id:Date.now(),source:'dono'}]);return}const{error}=await sb.from('appointments').insert({...a,source:'dono'});if(error)throw error},
  async delAppt(id){if(!sb){LS.set('demo_ag',LS.get('demo_ag',[]).filter(x=>x.id!=id));return}const{error}=await sb.from('appointments').delete().eq('id',id);if(error)throw error},
@@ -228,17 +248,44 @@ function renderGrid(){
  const L=CARS.filter(v=>(cat==='Todos'||v.category===cat)&&(!y||v.year>=y)&&(!p||v.price<=p)&&(!g||v.gearbox===g));
  $('#grid').innerHTML=L.length?L.map(v=>{
   const ph_=(v.photos&&v.photos.length?v.photos:[ph(v.brand+' '+v.model)]);
-  const msg=`Olá! Tenho interesse no ${v.brand} ${v.model}${v.year?' '+v.year:''}${Number(v.price)?' de '+brl(v.price):''}. Ainda está disponível?`;
-  return `<article class="card">${v.status==='Reservado'?'<span class="tag">Reservado</span>':''}
+  const msg=carMsg(v);
+  return `<article class="card" data-car="${esc(v.id)}">${v.status==='Reservado'?'<span class="tag">Reservado</span>':''}
   <div class="gal">${ph_.map(u=>`<img src="${esc(u)}" alt="${esc(v.model)}" loading="lazy">`).join('')}${ph_.length>1?`<span class="cnt">${ph_.length} fotos</span>`:''}</div>
   <div class="cb"><small>${esc(v.brand)}</small><h3>${esc(v.model)}</h3><small>${esc(v.version)}</small>
   <div class="sp">${v.year?`<span>${v.year}</span>`:''}${v.km?`<span>${Number(v.km).toLocaleString('pt-BR')} km</span>`:''}${v.gearbox?`<span>${esc(v.gearbox)}</span>`:''}${v.fuel?`<span>${esc(v.fuel)}</span>`:''}</div>
   ${v.details?`<small>${esc(v.details)}</small>`:''}
   <div class="pr">${brl(v.price)}</div>
+  <button class="more" type="button">Ver anúncio e ${ph_.length>1?ph_.length+' fotos':'foto'}</button>
   <a class="btn g" target="_blank" rel="noopener" href="${wa(msg)}">Tenho interesse no WhatsApp</a></div></article>`}).join('')
   :'<div class="empty" style="grid-column:1/-1">Nenhum carro com esses filtros. Chame no WhatsApp e avisamos quando chegar.</div>';
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
- document.querySelectorAll('.card').forEach((c,i)=>{c.style.transitionDelay=(i%3)*90+'ms';io.observe(c)});}
+ document.querySelectorAll('.card').forEach((c,i)=>{c.style.transitionDelay=(i%3)*90+'ms';io.observe(c);
+  c.onclick=e=>{if(e.target.closest('a'))return;openAd(CARS.find(x=>String(x.id)===c.dataset.car))}});}
+function carMsg(v){return `Olá! Tenho interesse no ${v.brand} ${v.model}${v.year?' '+v.year:''}${Number(v.price)?' de '+brl(v.price):''}. Ainda está disponível?`}
+/* anúncio do carro com galeria */
+function openAd(v,start=0){
+ if(!v)return;closeAd();
+ const P=v.photos&&v.photos.length?v.photos:[ph(v.brand+' '+v.model)];let i=start;
+ const f=(l,x)=>x?`<div><span>${l}</span>${esc(x)}</div>`:'';
+ const el=document.createElement('div');el.className='ad';el.id='ad';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label',v.brand+' '+v.model);
+ el.innerHTML=`<div class="adb"><button class="adx" aria-label="Fechar anúncio">✕</button>
+ <div class="adg"><img class="big" alt="${esc(v.brand+' '+v.model)}">
+  ${P.length>1?`<span class="adc"></span><button class="adn p" aria-label="Foto anterior">‹</button><button class="adn n" aria-label="Próxima foto">›</button>
+  <div class="adt">${P.map((u,k)=>`<img src="${esc(u)}" data-k="${k}" alt="Foto ${k+1}">`).join('')}</div>`:''}</div>
+ <div class="adi"><small>${esc(v.brand)}</small><h3>${esc(v.model)}</h3>${v.version?`<small>${esc(v.version)}</small>`:''}
+  <div class="pr">${brl(v.price)}</div>
+  <div class="ft">${f('Ano',v.year)}${f('Quilometragem',v.km?Number(v.km).toLocaleString('pt-BR')+' km':'')}${f('Câmbio',v.gearbox)}${f('Combustível',v.fuel)}${f('Categoria',v.category)}${f('Situação',v.status)}</div>
+  ${v.details?`<p style="color:var(--mu)">${esc(v.details)}</p>`:''}
+  <a class="btn g" target="_blank" rel="noopener" href="${wa(carMsg(v))}">Tenho interesse no WhatsApp</a>
+  <small style="color:var(--mu)">${esc(S.address)}</small></div></div>`;
+ document.body.append(el);document.body.style.overflow='hidden';
+ const show=k=>{i=(k+P.length)%P.length;el.querySelector('.big').src=P[i];const c=el.querySelector('.adc');if(c)c.textContent=`${i+1} de ${P.length}`;el.querySelectorAll('.adt img').forEach(t=>t.classList.toggle('on',+t.dataset.k===i))};
+ show(i);
+ el.onclick=e=>{if(e.target===el||e.target.closest('.adx'))closeAd();else if(e.target.closest('.adn.p'))show(i-1);else if(e.target.closest('.adn.n'))show(i+1);else if(e.target.dataset.k)show(+e.target.dataset.k)};
+ let x0=null;const big=el.querySelector('.big');big.ontouchstart=e=>x0=e.touches[0].clientX;big.ontouchend=e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)show(i+(dx<0?1:-1));x0=null};
+ el._key=e=>{if(e.key==='Escape')closeAd();if(e.key==='ArrowLeft')show(i-1);if(e.key==='ArrowRight')show(i+1)};addEventListener('keydown',el._key);
+ el.querySelector('.adx').focus();}
+function closeAd(){const el=$('#ad');if(!el)return;removeEventListener('keydown',el._key);el.remove();document.body.style.overflow=''}
 async function showSite(){
  $('#site').style.display='';$('#adm').style.display='none';
  try{S={...S,...await api.settings()};CARS=await api.vehicles(false)}catch(e){toast('Erro ao carregar o estoque')}
