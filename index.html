@@ -66,18 +66,45 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;ba
 @media(max-width:760px){.hdr{height:62px;padding:0 12px}.hdr .cta,.mbtn>span,.hr .hide-s{display:none}.logo b{font-size:17px}.logo small{font-size:7px}}
 
 /* ===== menu ===== */
-#menu{position:fixed;inset:0;z-index:80;background:var(--ink);color:#fff;display:grid;grid-template-columns:1.4fr 1fr;gap:40px;padding:110px 6vw 44px;visibility:hidden;clip-path:inset(0 0 100% 0)}
-#menu .mx{position:absolute;left:26px;top:13px;display:flex;align-items:center;gap:12px;height:44px;font:700 10.5px var(--d);letter-spacing:.26em}
-#menu .mx svg{width:20px;height:20px}
-#menu nav{display:grid;align-content:center;gap:4px}
-#menu nav a{display:block;overflow:hidden;font:900 clamp(34px,5.4vw,84px)/1.04 var(--d);font-stretch:125%;text-transform:uppercase;letter-spacing:-.01em}
-#menu nav a span{display:inline-block;transition:color .3s,transform .5s var(--e)}
-#menu nav a:hover span{color:var(--blue2);transform:translateX(12px)}
-#menu nav a small{font:700 11px var(--d);letter-spacing:.2em;color:#6f80b3;margin-right:18px;vertical-align:.9em}
-#menu .mi{align-self:end;display:grid;gap:26px;color:#aeb9d9;font-size:15px}
-#menu .mi b{display:block;color:#fff;font:700 10.5px var(--d);letter-spacing:.24em;text-transform:uppercase;margin-bottom:8px}
-#menu .glow{position:absolute;right:-20vw;bottom:-30vw;width:70vw;height:70vw;background:radial-gradient(closest-side,rgba(36,83,214,.35),transparent);pointer-events:none}
-@media(max-width:800px){#menu{grid-template-columns:1fr;padding:96px 24px 30px;align-content:space-between}#menu .mx{left:14px;top:9px}}
+#menu{position:fixed;inset:0;z-index:80;background:#060b1b;color:#fff;visibility:hidden;clip-path:inset(0 0 100% 0);overflow-y:auto;overscroll-behavior:contain}
+#menu .glow{position:absolute;right:-18vw;top:-26vw;width:64vw;height:64vw;background:radial-gradient(closest-side,rgba(36,83,214,.26),transparent);pointer-events:none}
+#menu .m-mt{position:sticky;top:0;z-index:2;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:70px;padding:0 26px;background:linear-gradient(#060b1b 72%,rgba(6,11,27,0))}
+#menu .mx{justify-self:start;display:flex;align-items:center;gap:10px;height:40px;padding:0 16px 0 12px;border:1px solid rgba(255,255,255,.16);border-radius:999px;font:700 10.5px var(--d);letter-spacing:.22em;transition:background .3s,border-color .3s}
+#menu .mx:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.32)}
+#menu .mx svg{width:16px;height:16px}
+#menu .m-mb{position:relative;display:grid;min-height:calc(100vh - 70px);min-height:calc(100svh - 70px);align-content:center;grid-template-columns:minmax(0,1.4fr) minmax(290px,.8fr);gap:clamp(28px,5vw,80px);max-width:1240px;margin:0 auto;padding:clamp(16px,4vh,44px) 6vw 48px}
+#menu .m-mh{font:700 10.5px var(--d);letter-spacing:.26em;text-transform:uppercase;color:#7f93cc;margin:0 0 14px}
+#menu nav{display:grid;border-top:1px solid rgba(255,255,255,.1)}
+#menu nav a{display:grid;grid-template-columns:46px minmax(0,1fr) 34px;align-items:center;gap:18px;padding:17px 8px;border-bottom:1px solid rgba(255,255,255,.1);position:relative;transition:background .35s,padding .45s var(--e)}
+#menu nav a::before{content:"";position:absolute;left:0;top:-1px;bottom:-1px;width:3px;background:var(--blue2);transform:scaleY(0);transition:transform .4s var(--e)}
+#menu nav a:hover,#menu nav a:focus-visible{background:linear-gradient(90deg,rgba(36,83,214,.18),rgba(36,83,214,0));padding-left:18px;outline:none}
+#menu nav a:hover::before,#menu nav a:focus-visible::before{transform:scaleY(1)}
+#menu .m-ic{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:#cfd9f7;transition:background .35s,color .35s,border-color .35s}
+#menu nav a:hover .m-ic,#menu nav a:focus-visible .m-ic{background:var(--blue);color:#fff;border-color:transparent}
+#menu .m-ic svg{width:21px;height:21px}
+#menu .m-tx{display:grid;gap:5px;min-width:0}
+#menu .m-tx b{display:flex;align-items:baseline;gap:10px;font:800 clamp(19px,1.8vw,25px)/1.15 var(--d);letter-spacing:-.005em}
+#menu .m-tx b small{font:700 10px var(--d);letter-spacing:.2em;color:#6f80b3}
+#menu .m-tx>span{font-size:14px;line-height:1.45;color:#9aa8cf}
+#menu .m-go{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#7f93cc;border:1px solid rgba(255,255,255,.12);transition:transform .45s var(--e),color .3s,background .3s}
+#menu nav a:hover .m-go,#menu nav a:focus-visible .m-go{transform:translateX(4px);color:var(--ink);background:#fff}
+#menu .m-go svg{width:16px;height:16px}
+#menu .m-side{display:grid;gap:16px;align-content:start;padding-top:30px}
+#menu .m-cta{border-radius:20px;padding:26px 24px 24px;background:linear-gradient(150deg,#2453d6,#173d9e 55%,#0e2a6e);position:relative;overflow:hidden}
+#menu .m-cta::after{content:"";position:absolute;right:-60px;top:-60px;width:180px;height:180px;border-radius:50%;border:1px solid rgba(255,255,255,.18);box-shadow:0 0 0 30px rgba(255,255,255,.04)}
+#menu .m-cta .m-k{font:700 10px var(--d);letter-spacing:.24em;text-transform:uppercase;color:#bcd0ff}
+#menu .m-cta h3{font:800 23px/1.15 var(--d);margin:10px 0 8px;max-width:15em}
+#menu .m-cta p{color:#d3ddf8;font-size:14px;line-height:1.5;margin:0 0 18px;max-width:30em}
+#menu .m-cta .btn{width:100%;background:#fff;color:var(--ink)}
+#menu .m-cta .btn:hover{background:#eaf0ff}
+#menu .m-card{border-radius:20px;padding:20px 22px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);display:grid;gap:16px}
+#menu .m-card>div{display:grid;grid-template-columns:36px 1fr;gap:12px;align-items:start;font-size:14px;line-height:1.5;color:#c3cde8}
+#menu .m-card i{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:rgba(255,255,255,.06);color:#9fb3ea}
+#menu .m-card i svg{width:17px;height:17px}
+#menu .m-card b{display:block;color:#fff;font:700 10px var(--d);letter-spacing:.22em;text-transform:uppercase;margin:2px 0 3px}
+#menu .m-card a{color:#fff;text-decoration:underline;text-decoration-color:rgba(255,255,255,.3);text-underline-offset:3px}
+@media(max-width:900px){#menu .m-mb{min-height:0;align-content:start;grid-template-columns:1fr;padding:6px 20px 36px}#menu .m-side{padding-top:0}#menu .m-mt{padding:0 14px}}
+@media(max-width:560px){#menu .mx{width:40px;padding:0;justify-content:center}#menu .mx .mxt{display:none}#menu nav a{grid-template-columns:40px minmax(0,1fr) 22px;gap:14px;padding:14px 4px}#menu nav a:hover{padding-left:10px}#menu .m-ic{width:40px;height:40px;border-radius:11px}#menu .m-ic svg{width:19px;height:19px}#menu .m-tx>span{font-size:13px}#menu .m-go{width:22px;height:22px;border:0}#menu .m-mt .logo b{font-size:16px}}
 
 /* ===== hero ===== */
 #hero{position:relative;height:200vh;background:var(--ink);color:#fff}
@@ -125,17 +152,21 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;ba
 .stage .wm{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);font:900 clamp(90px,21vw,330px)/.8 var(--d);font-stretch:125%;text-transform:uppercase;color:transparent;-webkit-text-stroke:1.5px rgba(20,53,127,.13);white-space:nowrap;pointer-events:none;letter-spacing:-.02em}
 .stage .spot{position:absolute;left:50%;top:58%;width:86%;height:100%;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(255,255,255,.95),rgba(255,255,255,0));pointer-events:none}
 .stage .flr{position:absolute;left:4%;right:4%;bottom:3%;height:1px;background:linear-gradient(90deg,transparent,rgba(10,20,50,.16),transparent)}
-.stage svg.car{position:absolute;left:0;right:0;bottom:0;margin:0 auto;width:min(1040px,96%);height:auto;overflow:visible}
+.stage .car{position:absolute;left:0;right:0;bottom:0;margin:0 auto;width:min(1080px,98%);aspect-ratio:2000/840;will-change:transform}
+.stage .car img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;-webkit-user-drag:none;user-select:none}
+.stage .car .c-sh{position:absolute;left:calc(var(--sl) + var(--sw)*.03);width:calc(var(--sw)*.94);top:92.6%;height:6.6%;border-radius:50%;background:radial-gradient(closest-side,rgba(8,14,32,.55),rgba(8,14,32,.12) 70%,rgba(8,14,32,0));filter:blur(2px)}
+.stage .car .c-gl{position:absolute;inset:0;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;background:linear-gradient(100deg,transparent 36%,rgba(255,255,255,.6) 47%,rgba(255,255,255,.12) 53%,transparent 62%) 100% 0/300% 100% no-repeat;opacity:0;pointer-events:none}
+.stage .cmod{position:absolute;left:0;right:0;text-align:center;bottom:-4px;z-index:2;font:700 9.5px var(--d);letter-spacing:.22em;text-transform:uppercase;color:#8a93a8}
 .nav-a{position:absolute;top:46%;z-index:3;width:54px;height:54px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.75);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);display:grid;place-items:center;transition:background .3s,color .3s,transform .3s}
 .nav-a:hover{background:var(--ink);color:#fff}.nav-a svg{width:18px;height:18px}.nav-a.p{left:0}.nav-a.n{right:0}
 .ci{display:grid;grid-template-columns:1fr minmax(0,430px);gap:30px;align-items:end;margin-top:26px;border-top:1px solid var(--line);padding-top:26px}
-.ci h3{font:900 clamp(50px,8.6vw,132px)/.84 var(--d);font-stretch:125%;text-transform:uppercase;letter-spacing:-.02em;margin:12px 0 12px;overflow:hidden;padding-bottom:.04em}
+.ci h3{font:900 clamp(40px,8.6vw,132px)/.84 var(--d);font-stretch:125%;text-transform:uppercase;letter-spacing:-.02em;margin:12px 0 12px;overflow:hidden;padding-bottom:.04em}
 .ci h3 span{display:inline-block}
 .ci .cn{font-size:14px;color:var(--mu)}.ci .cn b{color:var(--tx)}
 .ci p{color:var(--mu);margin-bottom:16px}
 .cprog{display:flex;gap:6px;margin-top:20px}.cprog i{flex:1;height:2px;background:var(--line);position:relative;overflow:hidden}.cprog i b{position:absolute;inset:0;background:var(--navy);transform:scaleX(0);transform-origin:left}
 .cprog i.done b{transform:scaleX(1)}
-@media(max-width:760px){.panel{padding-top:80px;border-radius:24px 24px 0 0}.ci{grid-template-columns:1fr}.nav-a{width:42px;height:42px;top:auto;bottom:-6px}.nav-a.p{left:auto;right:52px}}
+@media(max-width:760px){.ci h3{font-size:clamp(30px,9.6vw,60px)}.stage .car{width:auto;left:-7%;right:-7%;margin:0}.stage .cmod{text-align:left;right:auto;max-width:calc(100% - 112px);font-size:8.5px;letter-spacing:.14em;line-height:1.5;bottom:-20px}.panel{padding-top:80px;border-radius:24px 24px 0 0}.ci{grid-template-columns:1fr}.nav-a{width:42px;height:42px;top:auto;bottom:-6px}.nav-a.p{left:auto;right:52px}}
 
 /* ===== ticker ===== */
 .tk{background:var(--navy);color:#fff;overflow:hidden;white-space:nowrap;padding:20px 0;position:relative;z-index:3}
@@ -199,7 +230,13 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;ba
 /* ===== loja ===== */
 #loja{background:var(--paper);padding:120px 0 40px;position:relative;z-index:3;border-radius:34px 34px 0 0;margin-top:-34px}
 .lj-m{position:relative;margin:44px auto 0;max-width:1120px;border-radius:24px;overflow:hidden;aspect-ratio:16/8;background:#000;cursor:pointer;display:block}
-.lj-m img{width:100%;height:100%;object-fit:cover;transform:scale(1.1);animation:kb 22s ease-in-out infinite alternate}
+.lj-m video{width:100%;height:100%;object-fit:cover;display:block}
+#vlb{position:fixed;inset:0;z-index:120;background:rgba(3,6,15,.93);display:grid;place-items:center;padding:4vw;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
+#vlb.on{opacity:1;visibility:visible}
+#vlb video{width:min(1280px,100%);max-height:84vh;border-radius:18px;background:#000;box-shadow:0 40px 120px rgba(0,0,0,.6);transform:scale(.94);transition:transform .6s var(--e)}
+#vlb.on video{transform:none}
+#vlb .vx{position:absolute;right:18px;top:14px;display:flex;align-items:center;gap:10px;height:42px;padding:0 16px 0 12px;border-radius:999px;border:1px solid rgba(255,255,255,.2);color:#fff;font:700 10.5px var(--d);letter-spacing:.22em}
+#vlb .vx:hover{background:rgba(255,255,255,.1)}#vlb .vx svg{width:16px;height:16px}
 @keyframes kb{to{transform:scale(1.22) translate(-2%,-1.5%)}}
 .lj-m::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,8,20,.1),rgba(4,8,20,.65));transition:background .5s}
 .lj-m:hover::after{background:linear-gradient(180deg,rgba(4,8,20,.25),rgba(4,8,20,.75))}
@@ -398,7 +435,7 @@ footer{background:var(--ink);color:#aab4cf;padding:40px 0 30px;position:relative
 #adm .login h2{margin-bottom:8px}
 @media(max-width:640px){#adm .stats{gap:8px}#adm .stats div{padding:14px 12px 12px 16px}#adm .stats b{font-size:32px}#adm .stats span{font-size:8.5px;letter-spacing:.12em}#adm .row2{grid-template-columns:1fr}#adm .ah span{width:100%}#adm .ah .btn{flex:1}}
 
-@media(prefers-reduced-motion:reduce){.lj-m img,.spark,.play::before,.play::after,.fab::before,.h-scroll i{animation:none!important}}
+@media(prefers-reduced-motion:reduce){.spark,.play::before,.play::after,.fab::before,.h-scroll i{animation:none!important}}
 </style>
 </head>
 <body>
@@ -427,21 +464,34 @@ footer{background:var(--ink);color:#aab4cf;padding:40px 0 30px;position:relative
 
 <div id="menu" role="dialog" aria-modal="true" aria-label="Menu">
   <i class="glow"></i>
-  <button class="mx" id="mclose"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 5l14 14M19 5L5 19"/></svg>FECHAR</button>
-  <nav>
-    <a href="#estoque"><span><small>01</small>Estoque</span></a>
-    <a href="#estilo"><span><small>02</small>Categorias</span></a>
-    <a href="#destaques"><span><small>03</small>Destaques</span></a>
-    <a href="#loja"><span><small>04</small>A loja</span></a>
-    <a href="#avaliacao"><span><small>05</small>Avaliar meu usado</span></a>
-    <a href="#admin"><span><small>06</small>Área do vendedor</span></a>
-  </nav>
-  <div class="mi">
-    <div><b>Endereço</b><span class="s-addr"></span></div>
-    <div><b>Horário</b><span class="s-hours"></span></div>
-    <div><b>Fale com a gente</b><a href="tel:+553534234800">(35) 3423-4800</a><br><a class="s-wa" target="_blank" rel="noopener">WhatsApp</a></div>
+  <div class="m-mt">
+    <button class="mx" id="mclose" aria-label="Fechar menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 5l14 14M19 5L5 19"/></svg><span class="mxt">FECHAR</span></button>
+    <a class="logo" href="#top"><b>Santa Clara</b><small>VEÍCULOS</small></a><span></span>
+  </div>
+  <div class="m-mb">
+    <div>
+      <p class="m-mh">Navegue pelo site</p>
+      <nav>
+        <a href="#estoque"><span class="m-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16.5V13l1.8-4.6A2 2 0 0 1 7.7 7h8.6a2 2 0 0 1 1.9 1.4L20 13v3.5"/><path d="M3 13h18v3.5H3z"/><path d="M6 16.5V19M18 16.5V19"/></svg></span><span class="m-tx"><b><small>01</small>Estoque completo</b><span>Todos os carros e motos, com filtros de preço, ano e quilometragem.</span></span><span class="m-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-arr"/></svg></span></a>
+        <a href="#estilo"><span class="m-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.6"/><rect x="13" y="4" width="7" height="7" rx="1.6"/><rect x="4" y="13" width="7" height="7" rx="1.6"/><rect x="13" y="13" width="7" height="7" rx="1.6"/></svg></span><span class="m-tx"><b><small>02</small>Por categoria</b><span>SUVs, sedãs, hatches, picapes, esportivos e motos.</span></span><span class="m-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-arr"/></svg></span></a>
+        <a href="#destaques"><span class="m-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></span><span class="m-tx"><b><small>03</small>Destaques da semana</b><span>Os carros mais procurados e as novidades do pátio.</span></span><span class="m-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-arr"/></svg></span></a>
+        <a href="#loja"><span class="m-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9l1.5-4.5h13L20 9"/><path d="M4 9h16v1.6a2.7 2.7 0 0 1-5.3 0 2.7 2.7 0 0 1-5.4 0A2.7 2.7 0 0 1 4 10.6z"/><path d="M5.5 12.5V20h13v-7.5"/><path d="M10 20v-4.5h4V20"/></svg></span><span class="m-tx"><b><small>04</small>A loja por dentro</b><span>Tour em vídeo pela Santa Clara e nossos números.</span></span><span class="m-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-arr"/></svg></span></a>
+        <a href="#avaliacao"><span class="m-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h13l-3.5-3.5M18 16H5l3.5 3.5"/></svg></span><span class="m-tx"><b><small>05</small>Avaliar meu usado</b><span>Use seu carro ou moto como entrada na troca.</span></span><span class="m-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-arr"/></svg></span></a>
+        <a href="#admin"><span class="m-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg></span><span class="m-tx"><b><small>06</small>Área do vendedor</b><span>Acesso da equipe para cadastrar e editar veículos.</span></span><span class="m-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-arr"/></svg></span></a>
+      </nav>
+    </div>
+    <aside class="m-side">
+      <div class="m-cta"><span class="m-k">Atendimento rápido</span><h3>Gostou de algum carro? Fale com a gente.</h3><p>Mandamos fotos, preço e simulação de financiamento direto no seu WhatsApp.</p><a class="btn s-wa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-wa"/></svg>Chamar no WhatsApp</a></div>
+      <div class="m-card">
+        <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg></i><span><b>Endereço</b><span class="s-addr"></span></span></div>
+        <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></i><span><b>Horário</b><span class="s-hours"></span></span></div>
+        <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5h3.2l1.6 4-2 1.3a10.5 10.5 0 0 0 6.4 6.4l1.3-2 4 1.6V19a1.5 1.5 0 0 1-1.6 1.5A15.5 15.5 0 0 1 3.5 6.1 1.5 1.5 0 0 1 5 4.5z"/></svg></i><span><b>Telefone</b><a href="tel:+553534234800">(35) 3423-4800</a></span></div>
+      </div>
+    </aside>
   </div>
 </div>
+
+<div id="vlb" role="dialog" aria-modal="true" aria-label="Tour pela loja"><button class="vx" id="vlbx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 5l14 14M19 5L5 19"/></svg>FECHAR</button><video id="vlbv" controls muted playsinline preload="none" poster="img/fachada-hd.jpg"><source src="img/loja-tour.mp4" type="video/mp4"></video></div>
 
 <main id="top">
 <section id="hero" data-theme="dark">
@@ -473,6 +523,7 @@ footer{background:var(--ink);color:#aab4cf;padding:40px 0 30px;position:relative
     <div class="stage" id="stage"><div class="spot"></div><div class="wm" id="cwm"></div><i class="flr"></i>
       <button class="nav-a p" id="cprev" aria-label="Categoria anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></button>
       <button class="nav-a n" id="cnext" aria-label="Próxima categoria"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg></button>
+      <span class="cmod" id="cmod"></span>
     </div>
     <div class="ci">
       <div><p class="eb" id="ceb"></p><h3 id="cname"></h3><p class="cn" id="ccnt"></p></div>
@@ -506,11 +557,11 @@ footer{background:var(--ink);color:#aab4cf;padding:40px 0 30px;position:relative
 <section id="loja" data-theme="light">
   <div class="wrap">
     <div class="sh"><div><p class="eb"><i>03</i> Conheça a Santa Clara</p><h2 class="spl">A loja por dentro</h2></div><p>Um tour pela Santa Clara Veículos: o pátio, a procedência de cada carro e o atendimento que faz a diferença. Dá o play.</p></div>
-    <a class="lj-m" id="ljm" href="https://www.instagram.com/santa_clara_veiculos/" target="_blank" rel="noopener" aria-label="Ver a loja no Instagram">
-      <img src="img/fachada.jpg" alt="Fachada da Santa Clara Veículos em Pouso Alegre" loading="lazy">
+    <div class="lj-m" id="ljm" role="button" tabindex="0" aria-label="Assistir ao tour pela loja em tela cheia">
+      <video id="ljv" muted playsinline loop preload="metadata" poster="img/fachada-hd.jpg" aria-hidden="true"><source src="img/loja-tour.mp4" type="video/mp4"></video>
       <span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span>
-      <span class="cap"><span>Assistir no Instagram · @santa_clara_veiculos</span><span class="s-city">Pouso Alegre · MG</span></span>
-    </a>
+      <span class="cap"><span>Tour pela loja · da calçada até o fundo do pátio</span><span class="s-city">Pouso Alegre · MG</span></span>
+    </div>
     <div class="kp">
       <div><b data-cnt="4.6" data-dec="1">0</b><span>nota no Google (14 avaliações)</span></div>
       <div><b id="kpn">0</b><span>veículos no pátio agora</span></div>
@@ -655,7 +706,13 @@ let DEMO=[
 {id:5,brand:'BMW',model:'G 310 GS',version:'Rallye',year:2023,km:9000,gearbox:'Manual',fuel:'Gasolina',category:'Moto',price:32900,details:'Aceita troca e financiamento',photos:['img/g310gs-1.jpg'],status:'Disponível'}];
 const LS={get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 DEMO=LS.get('demo_v5',DEMO);S={...S,...LS.get('demo_s3',{})};
-const FOTOS=[['sw4-1','M.rJirapat','CC BY-SA 4.0','File:Toyota_Fortuner_(AN160)_Front.jpg'],['sw4-2','M.rJirapat','CC BY-SA 4.0','File:Toyota_Fortuner_(AN160)_rear.jpg'],['toro-1/toro-2','NaBUru38','CC BY-SA 4.0','File:Fiat_Toro_2018_in_Punta_del_Este_(front)_01.jpg'],['ram-1/ram-2','Kevauto','CC BY-SA 4.0','File:2019_Ram_1500_Rebel_4x4,_front_11.10.19.jpg'],['ram-3','Bull-Doser','Domínio público','File:Ram_1500_Rebel_DT.jpg'],['tcross','Alexander-93','CC BY-SA 4.0','File:Volkswagen_T-Cross_(2023)_1X7A2499.jpg'],['tcross-show','Alexander-93','CC BY-SA 4.0','File:Volkswagen_T-Cross_R-Line_Auto_Zuerich_2023_1X7A1110.jpg'],['creta','Dinkun Chen','CC BY-SA 4.0','File:HYUNDAI_CRETA_,_iX25_(SU2)_China_(5).jpg'],['compass','Alexander Migl','CC BY-SA 4.0','File:Jeep_Compass_(MP)_PHEV_Facelift_1X7A0140.jpg'],['mustang','Dietmar Rabich','CC BY-SA 4.0','File:Prag,_Wenzelsplatz,_Ford_Mustang_--_2019_--_101913.jpg'],['civic type r','Alexander Migl','CC BY-SA 4.0','File:Honda_Civic_Type_R_Customer_Racing_Study_IMG_0298.jpg'],['civic','MercurySable99','CC BY-SA 4.0','File:2022_Honda_Civic_LX_Sedan,_front_right,_11-02-2022.jpg'],['onix','Jengtingchen','CC BY-SA 4.0','File:Chevrolet_Onix_006.jpg'],['corolla cross','Alexander Migl','CC BY-SA 4.0','File:Toyota_Corolla_Cross_Hybrid_1X7A6357.jpg'],['hb20','Just a Man','CC BY 4.0','File:2025_Hyundai_HB20_1.6_Comfort_Plus.jpg']];
+const FOTOS=[['sw4-1','M.rJirapat','CC BY-SA 4.0','File:Toyota_Fortuner_(AN160)_Front.jpg'],['sw4-2','M.rJirapat','CC BY-SA 4.0','File:Toyota_Fortuner_(AN160)_rear.jpg'],['toro-1/toro-2','NaBUru38','CC BY-SA 4.0','File:Fiat_Toro_2018_in_Punta_del_Este_(front)_01.jpg'],['ram-1/ram-2','Kevauto','CC BY-SA 4.0','File:2019_Ram_1500_Rebel_4x4,_front_11.10.19.jpg'],['ram-3','Bull-Doser','Domínio público','File:Ram_1500_Rebel_DT.jpg'],['tcross','Alexander-93','CC BY-SA 4.0','File:Volkswagen_T-Cross_(2023)_1X7A2499.jpg'],['tcross-show','Alexander-93','CC BY-SA 4.0','File:Volkswagen_T-Cross_R-Line_Auto_Zuerich_2023_1X7A1110.jpg'],['creta','Dinkun Chen','CC BY-SA 4.0','File:HYUNDAI_CRETA_,_iX25_(SU2)_China_(5).jpg'],['compass','Alexander Migl','CC BY-SA 4.0','File:Jeep_Compass_(MP)_PHEV_Facelift_1X7A0140.jpg'],['mustang','Dietmar Rabich','CC BY-SA 4.0','File:Prag,_Wenzelsplatz,_Ford_Mustang_--_2019_--_101913.jpg'],['civic type r','Alexander Migl','CC BY-SA 4.0','File:Honda_Civic_Type_R_Customer_Racing_Study_IMG_0298.jpg'],['civic','MercurySable99','CC BY-SA 4.0','File:2022_Honda_Civic_LX_Sedan,_front_right,_11-02-2022.jpg'],['onix','Jengtingchen','CC BY-SA 4.0','File:Chevrolet_Onix_006.jpg'],['corolla cross','Alexander Migl','CC BY-SA 4.0','File:Toyota_Corolla_Cross_Hybrid_1X7A6357.jpg'],['hb20','Just a Man','CC BY 4.0','File:2025_Hyundai_HB20_1.6_Comfort_Plus.jpg'],
+ ['categoria SUV (Corolla Cross)','Firzafp','CC BY-SA 4.0','File:Toyota_Corolla_Cross_1.8_Hybrid_(E210)_(parked)_-_Kota_Jambi,_JA_(4_September_2021)_(Side).jpg'],
+ ['categoria sedã (Corolla)','Mariordo (Mario Roberto Durán Ortiz)','CC BY-SA 4.0','File:Lateral_Toyota_Corolla_Hybrid_CRI_10_2021_1613.jpg'],
+ ['categoria hatch (HB20)','Mariordo (Mario Roberto Durán Ortiz)','CC BY-SA 4.0','File:Hyundai_HB20_06_2016_BSB_2592.jpg'],
+ ['categoria picape (Hilux)','Vauxford','CC BY-SA 4.0','File:2016_Toyota_HiLux_Invincible_D-4D_4WD_2.4_Side.jpg'],
+ ['categoria esportivo (Porsche 911)','Daniel Lu (dllu)','CC BY-SA 4.0','File:Porsche_992_GT3_Touring_parked_in_San_Jose_dllu.jpg'],
+ ['categoria moto (CB 500X)','Blacktav','CC BY-SA 4.0','File:2016-Honda-CB500X-left.jpg']];
 
 /* ===== dados ===== */
 const api={
@@ -703,48 +760,13 @@ let FAV=new Set(LS.get('sc_favs',[]).map(String));
 function favUI(){$$('.favn').forEach(n=>{n.textContent=FAV.size;n.style.display=FAV.size?'':'none'})}
 function toggleFav(id){id=String(id);if(FAV.has(id)){FAV.delete(id);toast('Removido dos favoritos')}else{FAV.add(id);toast('Salvo nos favoritos ♥')}LS.set('sc_favs',[...FAV]);favUI();$$(`.fav[data-f="${CSS.escape(id)}"]`).forEach(b=>b.classList.toggle('on',FAV.has(id)));if(F.fav)renderGrid()}
 
-/* ===== carros desenhados (categorias) ===== */
-const CARDEF={
- SUV:{w:[258,714],r:62,cy:310,yb:326,ar:74,hl:[868,224],
-  top:'M128 326L122 270C120 220 122 160 132 122C138 100 152 93 178 92L520 90C560 92 590 104 616 124L672 184C742 190 820 197 858 209C874 215 882 232 882 260L880 326',
-  win:['M148 184L152 134C154 116 164 106 182 105L236 104L236 186L148 186Z','M250 104L440 104L440 186L250 186Z','M454 104L598 104C612 108 624 120 640 140L676 186L454 186Z'],
-  extra:'<path d="M186 87L522 85" stroke="#2a2e36" stroke-width="6" stroke-linecap="round"/><path d="M664 180C672 170 690 170 696 182L690 192L668 192Z" fill="#14161b"/><path d="M120 300L882 300" stroke="#000" stroke-opacity=".35" stroke-width="3"/>',
-  head:'M846 213C862 213 876 219 882 231L880 240C868 232 856 227 842 223Z',tail:'M121 140L134 140L133 200L120 200Z',
-  line:'M132 200C400 194 700 196 874 216',doors:[[244,190,244,236],[447,108,447,296],[658,190,658,226]]},
- Sedan:{w:[271,729],r:58,cy:314,yb:332,ar:72,hl:[870,236],
-  top:'M118 332L112 290C110 258 114 232 126 218C140 208 170 204 232 202C280 168 320 140 372 130C440 120 540 120 596 130C636 142 668 176 700 204C770 210 840 218 872 230C890 238 896 258 894 290L890 332',
-  win:['M302 200C330 170 356 148 386 140L470 136L470 200Z','M484 136L588 136C618 146 646 170 672 200L484 200Z'],
-  extra:'<path d="M690 198C698 190 716 190 720 200L714 208L692 208Z" fill="#14161b"/><path d="M112 306L894 306" stroke="#000" stroke-opacity=".3" stroke-width="3"/>',
-  head:'M846 222C864 224 882 230 890 242L886 250C872 242 858 236 842 232Z',tail:'M114 226C122 218 136 214 156 212L154 224C138 226 124 230 116 236Z',
-  line:'M130 222C400 212 700 214 880 236',doors:[[477,136,477,300],[692,206,692,246]]},
- Hatch:{w:[264,704],r:56,cy:316,yb:330,ar:68,hl:[830,236],
-  top:'M156 330L150 280C148 236 152 196 162 166C170 140 186 126 214 122L480 118C520 120 552 136 580 160L632 206C700 212 780 220 826 232C842 240 850 256 850 282L848 330',
-  win:['M172 196L176 168C180 148 192 137 214 135L262 133L262 198Z','M276 133L420 131L420 198L276 198Z','M434 131L476 131C506 134 536 150 562 172L592 198L434 198Z'],
-  extra:'<path d="M200 120L300 117" stroke="#2a2e36" stroke-width="5" stroke-linecap="round"/><path d="M584 194C592 186 610 186 614 196L608 204L586 204Z" fill="#14161b"/><path d="M150 306L850 306" stroke="#000" stroke-opacity=".3" stroke-width="3"/>',
-  head:'M806 222C824 226 840 234 848 246L844 254C832 246 818 240 802 236Z',tail:'M151 176L164 176L162 222L150 222Z',
-  line:'M156 212C380 204 640 206 842 232',doors:[[268,198,268,240],[427,131,427,300],[620,204,620,238]]},
- Picape:{w:[296,761],r:62,cy:310,yb:330,ar:76,hl:[886,226],
-  top:'M106 330L100 286L100 206C100 200 104 196 112 196L356 196L362 112C362 102 370 98 384 97L560 96C598 98 624 110 646 128L706 190C780 194 852 200 884 212C896 218 902 234 902 262L900 330',
-  win:['M380 188L384 120C386 112 392 110 402 110L508 108L508 188Z','M522 108L552 108C588 110 612 122 632 140L676 188L522 188Z'],
-  extra:'<path d="M104 202L354 202" stroke="#fff" stroke-opacity=".18" stroke-width="3"/><path d="M359 200L357 318" stroke="#000" stroke-opacity=".75" stroke-width="3"/><path d="M690 186C700 176 720 176 726 188L720 198L694 198Z" fill="#14161b"/><path d="M100 304L902 304" stroke="#000" stroke-opacity=".35" stroke-width="3"/>',
-  head:'M862 212C878 214 894 220 900 232L898 242C886 234 872 228 858 224Z',tail:'M101 214L112 214L112 262L101 262Z',
-  line:'M104 222C400 214 700 214 896 230',doors:[[515,108,515,300],[700,192,700,232]]},
- Esportivo:{red:1,w:[282,736],r:60,cy:312,yb:328,ar:72,hl:[880,240],
-  top:'M106 328L100 290C100 260 106 242 120 232L214 222C260 196 320 158 380 146C430 138 500 138 540 146C580 156 616 180 646 204C720 210 820 216 868 228C888 234 900 248 902 270L900 328',
-  win:['M300 214C340 184 380 162 420 156L470 154L470 214Z','M484 154L528 154C560 160 590 184 612 214L484 214Z'],
-  extra:'<path d="M116 232L118 218L216 212L214 222Z" fill="#14161b"/><path d="M640 200C648 192 666 192 670 202L664 210L642 210Z" fill="#14161b"/><path d="M500 270C540 262 580 262 606 270L602 278C576 272 540 272 504 278Z" fill="#08090b"/><path d="M100 304L902 304" stroke="#000" stroke-opacity=".3" stroke-width="3"/>',
-  head:'M852 226C870 230 890 238 898 250L894 258C880 250 864 244 848 240Z',tail:'M102 244C110 238 124 236 140 236L140 248C126 248 112 250 104 256Z',
-  line:'M110 240C400 228 700 226 894 248',doors:[[478,154,478,296]]}};
-const MOTO=`<svg class="car" viewBox="0 0 1000 400" aria-hidden="true"><ellipse cx="505" cy="372" rx="330" ry="13" fill="url(#shG)"/><g class="bdy"><path d="M440 300C400 296 300 268 246 256L238 272C300 288 400 314 446 318Z" fill="url(#rimL)"/><path d="M300 306L478 282L490 300L306 322Z" fill="#15171b"/><path d="M452 232L560 226L584 300L470 312Z" fill="#1f2228"/><path d="M470 252L562 247M474 268L568 263M478 284L574 279" stroke="#30353d" stroke-width="5"/><path d="M420 206L612 178L620 196L560 232L452 240Z" fill="#101215"/><path d="M226 168L362 186L358 204L240 190Z" fill="url(#bodyG)"/><path d="M226 168L250 176L244 188Z" fill="#c3121f"/><path d="M330 178C390 170 450 170 512 164L520 180C456 188 396 194 336 198Z" fill="#0a0b0d"/><path d="M488 166C520 140 590 134 642 150L658 172L606 226L512 222C500 200 492 184 488 166Z" fill="url(#bodyG)"/><path d="M488 166C520 140 590 134 642 150L658 172L606 226L512 222C500 200 492 184 488 166Z" fill="url(#specG)"/><path d="M520 198L640 172L632 184L524 208Z" fill="#2453d6"/><path d="M664 160L712 306" stroke="#c9a24a" stroke-width="15" stroke-linecap="round"/><path d="M664 160L690 234" stroke="#8a929c" stroke-width="21" stroke-linecap="round"/><path d="M640 150C676 146 712 160 744 186L724 196C700 180 672 170 648 168Z" fill="url(#bodyG)"/><path d="M676 232C700 220 744 222 768 238L758 248C736 236 702 236 684 244Z" fill="#101215"/><path d="M628 92L664 82L684 142L646 150Z" fill="url(#glassG)"/><path d="M596 122L654 112" stroke="#0b0c0e" stroke-width="8" stroke-linecap="round"/><path d="M672 150C686 150 698 156 704 166L686 170C680 162 674 158 668 156Z" fill="#e6eefc"/><ellipse class="hl" cx="712" cy="162" rx="40" ry="14" fill="url(#hlG)" opacity="0"/></g>${wheel(300,306,66)}${wheel(712,306,66)}</svg>`;
-function wheel(cx,cy,r,red){const f=n=>(n*r).toFixed(1);let sp='';for(let k=0;k<5;k++){sp+=`<path d="M${f(-.09)} ${f(-.64)}L${f(.09)} ${f(-.64)}L${f(.05)} ${f(-.14)}L${f(-.05)} ${f(-.14)}Z" fill="url(#rimL)" transform="rotate(${k*72})"/><path d="M${f(-.05)} ${f(-.64)}L${f(.05)} ${f(-.64)}L${f(.025)} ${f(-.2)}L${f(-.025)} ${f(-.2)}Z" fill="#9aa2ad" transform="rotate(${k*72+36})"/>`}
- return `<g transform="translate(${cx} ${cy})"><circle r="${r}" fill="#08090b"/><circle r="${f(.92)}" fill="none" stroke="#1d2026" stroke-width="${f(.05)}"/><circle r="${f(.7)}" fill="#121418"/>${red?`<path d="M${f(-.5)} ${f(-.22)}A${f(.54)} ${f(.54)} 0 0 1 ${f(-.1)} ${f(-.53)}" stroke="#d0202a" stroke-width="${f(.17)}" fill="none" stroke-linecap="round"/>`:''}<g class="rim"><circle r="${f(.68)}" fill="none" stroke="url(#rimL)" stroke-width="${f(.07)}"/>${sp}<circle r="${f(.16)}" fill="url(#rimL)"/><circle r="${f(.06)}" fill="#22262c"/></g></g>`}
-function carSVG(k){
- if(k==='Moto')return MOTO;
- const c=CARDEF[k]||CARDEF.SUV,acy=c.cy-4,hc=Math.sqrt(c.ar*c.ar-(c.yb-acy)**2),[rx,fx]=c.w,n=v=>v.toFixed(1);
- const body=`${c.top}L${n(fx+hc)} ${c.yb}A${c.ar} ${c.ar} 0 1 0 ${n(fx-hc)} ${c.yb}L${n(rx+hc)} ${c.yb}A${c.ar} ${c.ar} 0 1 0 ${n(rx-hc)} ${c.yb}Z`;
- const well=x=>`<path d="M${n(x+hc)} ${c.yb}A${c.ar} ${c.ar} 0 1 0 ${n(x-hc)} ${c.yb}Z" fill="#060709"/>`;
- const L=d=>`<path d="${d}" fill="url(#bodyG)"/><path d="${d}" fill="url(#specG)"/><path d="${d}" fill="url(#lowG)"/>`;
- return `<svg class="car" viewBox="0 0 1000 400" aria-hidden="true"><ellipse cx="${(rx+fx)/2}" cy="372" rx="${(fx-rx)/2+250}" ry="14" fill="url(#shG)"/><g class="bdy">${well(rx)}${well(fx)}${L(body)}${c.win.map(d=>`<path d="${d}" fill="url(#glassG)"/>`).join('')}${c.extra}<path d="${c.line}" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="2"/>${c.doors.map(([a,b,x,y])=>`<path d="M${a} ${b}L${x} ${y}" stroke="#000" stroke-opacity=".7" stroke-width="2"/>`).join('')}<path d="${c.tail}" fill="#c3121f"/><path d="${c.head}" fill="#e9f0fd"/><ellipse class="hl" cx="${c.hl[0]}" cy="${c.hl[1]}" rx="46" ry="16" fill="url(#hlG)" opacity="0"/></g>${wheel(rx,c.cy,c.r,c.red)}${wheel(fx,c.cy,c.r,c.red)}</svg>`}
+/* ===== fotos de carros (categorias) ===== */
+// [arquivo, x e largura do carro dentro da imagem 2000x840, modelo na foto]
+const CARIMG={SUV:['suv',206,1588,'Toyota Corolla Cross'],Sedan:['sedan',176,1648,'Toyota Corolla'],Hatch:['hatch',299,1403,'Hyundai HB20'],Picape:['picape',52,1897,'Toyota Hilux'],Esportivo:['esportivo',196,1609,'Porsche 911 GT3 Touring'],Moto:['moto',511,979,'Honda CB 500X']};
+const carSrc=k=>`img/cat-${(CARIMG[k]||CARIMG.SUV)[0]}.webp`;
+function carIMG(k){const [,x,w]=CARIMG[k]||CARIMG.SUV,src=carSrc(k);
+ return `<div class="car" style="--sl:${(x/20).toFixed(2)}%;--sw:${(w/20).toFixed(2)}%"><i class="c-sh"></i><img src="${src}" alt="" draggable="false"><i class="c-gl" style="-webkit-mask-image:url(${src});mask-image:url(${src})"></i></div>`}
+function carShine(c){const gl=c&&c.querySelector('.c-gl');if(!G||!gl)return;gsap.fromTo(gl,{opacity:1,backgroundPosition:'100% 0'},{backgroundPosition:'0% 0',duration:1.2,ease:'power2.inOut',onComplete:()=>gsap.set(gl,{opacity:0})})}
 
 /* ===== categorias ===== */
 const CATS=[
@@ -761,14 +783,15 @@ function buildEstilo(){
  $$('#ctabs button').forEach(b=>b.onclick=()=>{setCat(+b.dataset.i);restartAuto()});
  $('#cprev').onclick=()=>{setCat((ci-1+CATS.length)%CATS.length,-1);restartAuto()};
  $('#cnext').onclick=()=>{setCat((ci+1)%CATS.length);restartAuto()};
- const st=$('#stage');st.insertAdjacentHTML('beforeend',carSVG(CATS[ci].k));st.lastElementChild.classList.add('on');
+ const st=$('#stage');st.insertAdjacentHTML('beforeend',carIMG(CATS[ci].k));st.lastElementChild.classList.add('on');
+ setTimeout(()=>CATS.forEach(c=>{const im=new Image();im.src=carSrc(c.k)}),1500);
  catText(true);
  let x0=null;st.addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});st.addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>50){setCat((ci+(dx<0?1:-1)+CATS.length)%CATS.length,dx<0?1:-1);restartAuto()}x0=null});
  $('#stage').addEventListener('mouseenter',()=>clearInterval(cTimer));$('#stage').addEventListener('mouseleave',restartAuto);}
 function catCount(k){return CARS.filter(v=>v.category===k&&v.status!=='Vendido').length}
 function catText(first){
  const c=CATS[ci],n=catCount(c.k);
- $('#ceb').textContent=c.e;$('#cdesc').textContent=c.d;
+ $('#ceb').textContent=c.e;$('#cdesc').textContent=c.d;$('#cmod').textContent='Na foto · '+(CARIMG[c.k]||CARIMG.SUV)[3];
  $('#ccnt').innerHTML=n?`<b>${n} ${n>1?'unidades disponíveis':'unidade disponível'}</b> agora`:'Sem unidades no momento · avisamos quando chegar';
  $('#clink').innerHTML=`Ver ${esc(c.t.toLowerCase())} no estoque ${IC.arr}`;
  $('#clink').onclick=e=>{e.preventDefault();F.cat=new Set([c.k]);buildFilters();renderGrid();goTo('#estoque')};
@@ -780,17 +803,16 @@ function catText(first){
  gsap.to(wm,{opacity:0,x:-60,duration:.35,ease:'power2.in',onComplete:()=>{wm.textContent=c.t;gsap.fromTo(wm,{opacity:0,x:60},{opacity:1,x:0,duration:.8,ease:'power3.out'})}});
  gsap.fromTo(['#ceb','#cdesc','#ccnt','#clink'],{opacity:0,y:14},{opacity:1,y:0,duration:.6,stagger:.05,delay:.15,ease:'power3.out'});}
 function setCat(i,dir=1){
- if(i===ci||cBusy)return;const st=$('#stage'),old=st.querySelector('svg.car.on');ci=i;
- st.insertAdjacentHTML('beforeend',carSVG(CATS[ci].k));const nw=st.lastElementChild;nw.classList.add('on');old&&old.classList.remove('on');
+ if(i===ci||cBusy)return;const st=$('#stage'),old=st.querySelector('.car.on');ci=i;
+ st.insertAdjacentHTML('beforeend',carIMG(CATS[ci].k));const nw=st.lastElementChild;nw.classList.add('on');old&&old.classList.remove('on');
  catText();
  if(!G){old&&old.remove();return}
- cBusy=true;const W=innerWidth*1.15,oR=old?old.querySelectorAll('.rim'):[],nR=nw.querySelectorAll('.rim'),bd=nw.querySelector('.bdy');
- gsap.set([...oR,...nR],{transformOrigin:'50% 50%'});
- if(old){gsap.to(old,{x:dir*W,duration:.75,ease:'power2.in',onComplete:()=>old.remove()});gsap.to(oR,{rotation:`+=${dir*700}`,duration:.75,ease:'power2.in'})}
- gsap.fromTo(nw,{x:-dir*W},{x:0,duration:1.25,delay:.32,ease:'power3.out',onComplete:()=>{cBusy=false}});
- gsap.fromTo(nR,{rotation:-dir*1100},{rotation:0,duration:1.25,delay:.32,ease:'power3.out'});
- gsap.fromTo(bd,{rotation:0},{rotation:dir*.9,svgOrigin:dir>0?'250 330':'770 330',duration:.22,delay:1.05,yoyo:true,repeat:1,ease:'sine.inOut'});
- const hl=nw.querySelector('.hl');if(hl)gsap.fromTo(hl,{opacity:0},{opacity:1,duration:.15,repeat:3,yoyo:true,delay:1.3});}
+ // os carros olham para a esquerda: "próximo" entra pela direita andando para a frente
+ cBusy=true;const W=innerWidth*1.1,im=nw.querySelector('img');
+ if(old)gsap.to(old,{x:-dir*W,filter:'blur(6px)',duration:.72,ease:'power2.in',onComplete:()=>old.remove()});
+ gsap.fromTo(nw,{x:dir*W,filter:'blur(9px)'},{x:0,filter:'blur(0px)',duration:1.2,delay:.3,ease:'power3.out',onComplete:()=>{cBusy=false;gsap.set(nw,{clearProps:'filter'})}});
+ gsap.fromTo(im,{rotation:0},{rotation:-dir*.8,transformOrigin:dir>0?'80% 96%':'20% 96%',duration:.24,delay:1.02,yoyo:true,repeat:1,ease:'sine.inOut'});
+ gsap.delayedCall(1.15,()=>carShine(nw));}
 function restartAuto(){clearInterval(cTimer);if(!cInView)return;cTimer=setInterval(()=>setCat((ci+1)%CATS.length),6000)}
 
 /* ===== cartões ===== */
@@ -835,7 +857,7 @@ function runSpot(){if(spotDone||!SPOT)return;spotDone=true;const el=$('#ofn span
  gsap.set('.of-b',{opacity:0});setTimeout(tick,250)}
 
 /* ===== história (fotos reais da loja) ===== */
-function buildAcc(){const A=[['img/tracker-1.jpg','Chevrolet Tracker Premier','Direto do pátio'],['img/polo-2.jpg','Volkswagen Polo TSI','Pronto para a entrega'],['img/fachada.jpg','Nossa loja','Pouso Alegre · MG'],['img/jetta-gli-1.jpg','Volkswagen Jetta GLI','Esportivo de família'],['img/corolla-1.jpg','Toyota Corolla XEi','Procedência conferida'],['img/g310gs-1.jpg','BMW G 310 GS','Também tem moto']];
+function buildAcc(){const A=[['img/tracker-1.jpg','Chevrolet Tracker Premier','Direto do pátio'],['img/polo-2.jpg','Volkswagen Polo TSI','Pronto para a entrega'],['img/fachada-hd.jpg','Nossa loja','Pouso Alegre · MG'],['img/jetta-gli-1.jpg','Volkswagen Jetta GLI','Esportivo de família'],['img/corolla-1.jpg','Toyota Corolla XEi','Procedência conferida'],['img/g310gs-1.jpg','BMW G 310 GS','Também tem moto']];
  const el=$('#acc');el.innerHTML=A.map(([s,t,c],i)=>`<div class="ai${i===2?' on':''}" tabindex="0"><img src="${s}" alt="${esc(t)}" loading="lazy"><span class="vt">${esc(t)}</span>${i!==2?'<span class="stamp">Santa<br>Clara<br>✦</span>':''}<div class="lb"><small>${esc(c)}</small><b>${esc(t)}</b></div></div>`).join('');
  const items=$$('#acc .ai'),act=it=>items.forEach(x=>x.classList.toggle('on',x===it));items.forEach(it=>{it.onmouseenter=()=>{if(matchMedia('(hover:hover)').matches)act(it)};it.onclick=()=>act(it);it.onfocus=()=>act(it)})}
 
@@ -931,7 +953,7 @@ function applyStore(){
  const items=String(S.promo||'').split(/[·|•]/).map(s=>s.trim()).filter(Boolean);const seq=[...items,S.name,'Pouso Alegre · MG'];
  const one=`<div>${[...seq,...seq].map(t=>`<span>${esc(t)}</span>`).join('')}</div>`;$('#tk').innerHTML=one+one;
  $('#yr').textContent=new Date().getFullYear();
- $('#cred').innerHTML='Fotos de Tracker, Polo, Corolla, Jetta GLI, G 310 GS e da fachada: Instagram da loja (@santa_clara_veiculos). Demais fotos ilustrativas do Wikimedia Commons: '+FOTOS.map(([n,a,l,f])=>`<a href="https://commons.wikimedia.org/wiki/${encodeURI(f)}" target="_blank" rel="noopener">${esc(n)}</a> por ${esc(a)} (${esc(l)})`).join('; ')+'. Modelos, preços e quilometragens fictícios para demonstração.';}
+ $('#cred').innerHTML='Fotos de Tracker, Polo, Corolla, Jetta GLI, G 310 GS e da fachada: Instagram da loja (@santa_clara_veiculos). A fachada foi ampliada com IA (Real-ESRGAN) e o vídeo do tour foi montado a partir dela. Nas fotos das categorias, o fundo foi removido com IA, a imagem foi recortada e a Hilux foi espelhada. Demais fotos ilustrativas do Wikimedia Commons: '+FOTOS.map(([n,a,l,f])=>`<a href="https://commons.wikimedia.org/wiki/${encodeURI(f)}" target="_blank" rel="noopener">${esc(n)}</a> por ${esc(a)} (${esc(l)})`).join('; ')+'. Modelos, preços e quilometragens fictícios para demonstração.';}
 function heroFeat(){const v=CARS.find(x=>x.status!=='Vendido');const h=$('#hfeat');if(!v){h.style.display='none';return}h.style.display='';
  h.innerHTML=`<span class="tg">Recém-chegado</span><span><b>${esc(v.brand)} ${esc(v.model)}</b> ${esc(v.version||'')}</span><span class="pr">${brl(v.price)}</span>${IC.arr}`;h.onclick=e=>{e.preventDefault();openAd(v)}}
 
@@ -1007,10 +1029,18 @@ function paneStore(){
  $('#pane').innerHTML=`<p class="help">Estes dados aparecem no site e também serão usados pelo atendimento automático do WhatsApp.</p><div class="box"><div class="row2"><label class="full">Nome da loja<input id="sn" value="${esc(S.name)}"></label><label class="full">Endereço<input id="sa" value="${esc(S.address)}"></label><label class="full">Horário de funcionamento<input id="sh" value="${esc(S.hours)}"></label><label class="full">WhatsApp (com DDI e DDD)<input id="sw" inputmode="tel" value="${esc(S.whatsapp)}"></label><label class="full">Recado promocional (separe com ·)<textarea id="spm">${esc(S.promo)}</textarea></label><button class="btn p full" id="ss">Salvar dados</button></div></div>`;
  $('#ss').onclick=async()=>{try{await api.saveSettings({name:$('#sn').value,address:$('#sa').value,hours:$('#sh').value,whatsapp:$('#sw').value,promo:$('#spm').value});toast('Dados salvos');showAdmin()}catch(e){toast('Não foi possível salvar')}};}
 
+/* ===== vídeo da loja: toca sozinho quando aparece; clique abre em tela cheia ===== */
+(()=>{const box=$('#ljm'),v=$('#ljv'),lb=$('#vlb'),lv=$('#vlbv');if(!box||!v)return;
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!lb.classList.contains('on'))v.play().catch(()=>{});else v.pause()}),{threshold:.3});io.observe(box);
+ const open=()=>{lb.classList.add('on');v.pause();try{lv.currentTime=0}catch(e){}lv.play().catch(()=>{});lenis&&lenis.stop()};
+ const close=()=>{if(!lb.classList.contains('on'))return;lb.classList.remove('on');lv.pause();lenis&&lenis.start()};
+ box.onclick=open;box.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}};
+ $('#vlbx').onclick=close;lb.onclick=e=>{if(e.target===lb)close()};addEventListener('keydown',e=>{if(e.key==='Escape')close()})})();
+
 /* ===== menu, header ===== */
 let menuOpen=false;
 function openMenu(){if(menuOpen)return;menuOpen=true;const m=$('#menu');m.style.visibility='visible';lenis&&lenis.stop();
- if(G){gsap.to(m,{clipPath:'inset(0 0 0% 0)',duration:.8,ease:'expo.inOut'});gsap.fromTo('#menu nav a span',{yPercent:110},{yPercent:0,duration:.9,stagger:.06,delay:.35,ease:'power4.out'});gsap.fromTo('#menu .mi>div',{opacity:0,y:20},{opacity:1,y:0,stagger:.08,delay:.6,duration:.6})}else m.style.clipPath='none'}
+ if(G){gsap.to(m,{clipPath:'inset(0 0 0% 0)',duration:.8,ease:'expo.inOut'});gsap.fromTo('#menu .m-mh,#menu nav a',{opacity:0,y:26},{opacity:1,y:0,duration:.75,stagger:.055,delay:.3,ease:'power3.out'});gsap.fromTo('#menu .m-side>*',{opacity:0,y:30},{opacity:1,y:0,stagger:.1,delay:.5,duration:.8,ease:'power3.out'})}else m.style.clipPath='none'}
 function closeMenu(now){if(!menuOpen)return;menuOpen=false;const m=$('#menu');lenis&&lenis.start();
  if(G&&!now)gsap.to(m,{clipPath:'inset(0 0 100% 0)',duration:.7,ease:'expo.inOut',onComplete:()=>m.style.visibility='hidden'});else{m.style.clipPath='inset(0 0 100% 0)';m.style.visibility='hidden'}}
 $('#mopen').onclick=openMenu;$('#mclose').onclick=()=>closeMenu();
@@ -1022,7 +1052,7 @@ $('#fopen').onclick=openF;$('#scrim').onclick=closeF;
 addEventListener('keydown',e=>{if(e.key==='Escape'){closeMenu();closeF()}});
 $('#avf').onsubmit=e=>{e.preventDefault();const m=$('#avm').value.trim();if(!m){toast('Conte qual é o seu carro');return}
  open(wa(`Olá! Quero avaliar meu usado para dar de entrada: ${m}${$('#avy').value?' '+$('#avy').value:''}${$('#avk').value?', '+$('#avk').value+' km':''}.`),'_blank','noopener')};
-document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const h=a.getAttribute('href');if(h==='#admin'||h.length<2)return;
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const h=a.getAttribute('href');if(h==='#admin'){if(location.hash==='#admin'){e.preventDefault();showAdmin()}else closeMenu(true);return}if(h.length<2)return;
  if(h==='#top'){e.preventDefault();closeMenu();lenis?lenis.scrollTo(0,{duration:1.6}):scrollTo({top:0,behavior:'smooth'});return}
  const el=$(h);if(el){e.preventDefault();const was=menuOpen;closeMenu();setTimeout(()=>goTo(el),was?450:0)}});
 const hdr=$('#hdr'),themed=$$('#site [data-theme]');let lastY=0;
@@ -1052,7 +1082,7 @@ function motion(){
  $$('.sh p,.sh .lk,.eb').forEach(el=>gsap.fromTo(el,{opacity:0,y:20},{opacity:1,y:0,duration:.9,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 92%'}}));
  // carros: autoplay quando visível
  ScrollTrigger.create({trigger:'#stage',start:'top 85%',end:'bottom top',onToggle:s=>{cInView=s.isActive;restartAuto()}});
- gsap.from('#stage svg.car',{x:-innerWidth,duration:1.6,ease:'power3.out',scrollTrigger:{trigger:'#stage',start:'top 75%'},onStart(){const r=$$('#stage svg.car .rim');gsap.fromTo(r,{rotation:-1400,transformOrigin:'50% 50%'},{rotation:0,duration:1.6,ease:'power3.out'})}});
+ gsap.fromTo('#stage .car',{x:innerWidth,filter:'blur(9px)'},{x:0,filter:'blur(0px)',duration:1.6,ease:'power3.out',scrollTrigger:{trigger:'#stage',start:'top 75%'},onComplete(){gsap.set(this.targets(),{clearProps:'filter'});carShine($('#stage .car.on'))}});
  // ticker reage à velocidade
  const sk=gsap.quickTo('#tk','skewX',{duration:.4,ease:'power3'});if(lenis)lenis.on('scroll',({velocity})=>sk(Math.max(-14,Math.min(14,-velocity*.35))));
  // carro da semana
