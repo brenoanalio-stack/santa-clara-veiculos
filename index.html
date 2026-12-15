@@ -59,11 +59,18 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;ba
 .logo b{font:900 22px/1 var(--d);font-stretch:125%;letter-spacing:.02em;text-transform:uppercase;font-style:italic}
 .logo small{font:700 8.5px var(--d);letter-spacing:.62em;margin-top:4px;opacity:.75;padding-left:.62em}
 .hr{display:flex;justify-content:flex-end;align-items:center;gap:4px}
+.more{position:relative}
+.mpop{position:absolute;right:0;top:calc(100% + 10px);min-width:236px;background:#fff;color:#0a1430;border-radius:16px;box-shadow:0 24px 60px -14px rgba(5,12,35,.5);padding:6px;display:none;z-index:5;text-align:left}
+.mpop.on{display:grid}
+.mpop a{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:10px;transition:background .25s}
+.mpop a:hover,.mpop a:focus-visible{background:#eef1f7;outline:none}
+.mpop svg{width:20px;height:20px;flex:none;color:#2453d6}
+.mpop b{display:block;font:700 14px/1.2 var(--b)}.mpop small{display:block;font:400 12.5px/1.3 var(--b);color:#6b7592;margin-top:2px}
 .ic{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;position:relative;transition:background .3s}
 .ic:hover{background:rgba(127,140,170,.18)}.ic svg{width:19px;height:19px}
 .ic .n{position:absolute;top:3px;right:1px;min-width:17px;height:17px;border-radius:9px;background:var(--blue2);color:#fff;font:800 10px/17px var(--b);text-align:center;padding:0 4px}
 .hdr .btn{min-height:40px;padding:0 16px;font-size:10px;margin-left:8px}
-@media(max-width:760px){.hdr{height:62px;padding:0 12px}.hdr .cta,.mbtn>span,.hr .hide-s{display:none}.logo b{font-size:17px}.logo small{font-size:7px}}
+@media(max-width:760px){.hdr{height:62px;padding:0 12px}.hdr .cta,.mbtn>span:not(.bg-l),.hr .hide-s{display:none}.mbtn{width:44px;justify-content:center}.logo b{font-size:17px}.logo small{font-size:7px}}
 
 /* ===== menu ===== */
 #menu{position:fixed;inset:0;z-index:80;background:#060b1b;color:#fff;visibility:hidden;clip-path:inset(0 0 100% 0);overflow-y:auto;overscroll-behavior:contain}
@@ -458,6 +465,8 @@ footer{background:var(--ink);color:#aab4cf;padding:40px 0 30px;position:relative
   <div class="hr">
     <a class="ic hide-s" id="hwa2" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-wa"/></svg></a>
     <button class="ic" id="hfav" aria-label="Favoritos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#i-heart"/></svg><span class="n favn" style="display:none">0</span></button>
+    <div class="more"><button class="ic" id="hmore" aria-label="Mais opções" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="12" cy="19" r="1.9"/></svg></button>
+      <div class="mpop" id="hpop" role="menu"><a href="#admin" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg><span><b>Área do vendedor</b><small>Entrar no painel da loja</small></span></a><a class="s-wa" target="_blank" rel="noopener" role="menuitem"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-wa"/></svg><span><b>WhatsApp</b><small>Falar com a loja</small></span></a></div></div>
     <a class="btn btn-p cta" href="#estoque">Encontrar meu carro</a>
   </div>
 </header>
@@ -1036,6 +1045,11 @@ function paneStore(){
  const close=()=>{if(!lb.classList.contains('on'))return;lb.classList.remove('on');lv.pause();lenis&&lenis.start()};
  box.onclick=open;box.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}};
  $('#vlbx').onclick=close;lb.onclick=e=>{if(e.target===lb)close()};addEventListener('keydown',e=>{if(e.key==='Escape')close()})})();
+
+/* ===== botão de três pontinhos (área do vendedor) ===== */
+(()=>{const b=$("#hmore"),p=$("#hpop");if(!b)return;const set=o=>{p.classList.toggle("on",o);b.setAttribute("aria-expanded",o)};
+ b.onclick=e=>{e.stopPropagation();set(!p.classList.contains("on"))};p.onclick=()=>set(false);
+ document.addEventListener("click",e=>{if(!e.target.closest(".more"))set(false)});addEventListener("keydown",e=>{if(e.key==="Escape")set(false)})})();
 
 /* ===== menu, header ===== */
 let menuOpen=false;
