@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B Motors Gestão</title>
+<meta name="claude:search" content="Sistema de gestão para loja de carros seminovos: estoque com custo de compra, despesas e lucro por carro, financeiro com faturamento e lucro do mês, agenda de compromissos e um assistente que responde perguntas sobre os números. Visual escuro grafite com azul, parecido com um painel de controle ou ERP simples para revenda de veículos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f3f4f6,#202428);--panel:light-dark(#ffffff,#2b3035);--panel2:light-dark(#eceef1,#343a40);
+--ink:light-dark(#1b1f23,#f1f3f5);--mute:light-dark(#5d6670,#a9b1ba);--line:light-dark(#dde1e5,#3d444b);
+--blue:#1c8cf0;--blue2:light-dark(#0b5fb0,#6cb6ff);--green:light-dark(#0f7a3d,#4cd38a);--red:light-dark(#c62828,#ff7a7a);--amber:light-dark(#9a5b00,#ffc163)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip;padding-bottom:80px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+header{background:#2b3035;color:#fff;position:sticky;top:0;z-index:5}
+.top{max-width:1240px;margin:auto;display:flex;align-items:center;gap:16px;padding:12px 16px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:22px;letter-spacing:.02em;white-space:nowrap}
+.logo b{color:#1c8cf0}.logo small{font-weight:500;font-size:13px;color:#c9ced4;margin-left:8px;letter-spacing:0}
+nav{display:flex;gap:4px;margin-left:auto}
+nav a{color:#c9ced4;text-decoration:none;padding:10px 14px;border-radius:8px;font-weight:600;font-size:15px}
+nav a.on{background:#1c8cf0;color:#fff}
+nav a:hover:not(.on){background:#3b4047}
+main{max-width:1240px;margin:auto;padding:20px 16px}
+h1{font-size:clamp(26px,4vw,38px);line-height:1.05;margin:4px 0 6px;font-weight:800}
+h2{font-size:20px;margin:0 0 12px;font-weight:800}
+.sub{color:var(--mute);margin:0 0 20px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.two{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));margin-top:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+.kpi .l{color:var(--mute);font-size:14px}.kpi .v{font-size:clamp(24px,3vw,32px);font-weight:800;line-height:1.15;margin-top:2px}
+.kpi .s{font-size:13px;color:var(--mute)}
+.hero{background:#1c8cf0;color:#fff;border:0}.hero .l,.hero .s{color:#e3f1ff}
+.pos{color:var(--green)}.neg{color:var(--red)}.warn{color:var(--amber)}
+.btn{border:0;border-radius:10px;padding:11px 18px;min-height:44px;font-weight:700;background:var(--blue);color:#fff}
+.btn.g{background:var(--panel2);color:var(--ink);border:1px solid var(--line)}
+.btn.r{background:transparent;color:var(--red);border:1px solid var(--line)}
+.btn.sm{padding:6px 12px;min-height:36px;font-size:14px}
+input,select,textarea{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:16px;min-height:44px}
+label{display:block;font-size:14px;font-weight:600;color:var(--mute)}
+label>input,label>select,label>textarea{margin-top:4px;color:var(--ink);font-weight:400}
+.f{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
+.f .w{grid-column:1/-1}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.chip{border:1px solid var(--line);background:var(--panel);border-radius:99px;padding:8px 14px;min-height:40px;font-size:14px;font-weight:600}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cars{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.car{cursor:pointer;display:flex;flex-direction:column;gap:6px;text-align:left}
+.car:hover{border-color:var(--blue)}
+.car .t{font-weight:800;font-size:18px;line-height:1.2}
+.car .m{color:var(--mute);font-size:14px}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--panel2)}
+.tag.estoque{background:#1c8cf033;color:var(--blue2)}.tag.reservado{background:#ffb02033;color:var(--amber)}.tag.vendido{background:#2ecc7133;color:var(--green)}
+.nums{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;font-size:14px;margin-top:4px}
+.nums span:nth-child(even){text-align:right;font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;color:var(--mute);font-weight:600;font-size:13px;border-bottom:1px solid var(--line);padding:8px}
+td{border-bottom:1px solid var(--line);padding:10px 8px;vertical-align:top}
+td.n,th.n{text-align:right;white-space:nowrap}
+.bars{display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:64px minmax(0,1fr) 110px;gap:10px;align-items:center;font-size:14px}
+.bar .tr{height:22px;background:var(--panel2);border-radius:6px;position:relative;overflow:hidden}
+.bar .fa{position:absolute;inset:0 auto 0 0;background:var(--blue);border-radius:6px}
+.bar .fl{position:absolute;inset:auto auto 0 0;height:8px;background:var(--green);border-radius:6px}
+.bar .v{text-align:right;font-weight:700}
+.legend{font-size:13px;color:var(--mute);margin-top:8px}.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin:0 4px 0 10px}
+.ag{display:grid;grid-template-columns:70px minmax(0,1fr) auto;gap:12px;align-items:start;padding:12px 0;border-bottom:1px solid var(--line)}
+.ag:last-child{border:0}
+.ag .h{font-weight:800}.ag .d{font-size:13px;color:var(--mute)}
+.ag.done{opacity:.55}.ag.done .x{text-decoration:line-through}
+.empty{text-align:center;padding:36px 16px;color:var(--mute)}
+.empty b{display:block;color:var(--ink);font-size:18px;margin-bottom:4px}
+.banner{background:#ffb02022;border:1px solid #ffb02066;border-radius:10px;padding:10px 14px;font-size:14px;margin-bottom:16px}
+.sheet{position:fixed;inset:0;background:#0009;display:none;z-index:20;align-items:flex-end;justify-content:center}
+.sheet.open{display:flex}
+.sheet .box{background:var(--bg);width:min(720px,100%);max-height:92vh;overflow:auto;border-radius:16px 16px 0 0;padding:20px 16px 28px}
+@media(min-width:760px){.sheet{align-items:center}.sheet .box{border-radius:16px}}
+.sheet h2{display:flex;justify-content:space-between;align-items:center}
+.x-close{background:none;border:0;font-size:28px;line-height:1;width:44px;height:44px;color:var(--mute)}
+.desp{display:grid;grid-template-columns:110px minmax(0,1fr) 110px 44px;gap:6px;margin-bottom:6px}
+.desp button{border:1px solid var(--line);background:var(--panel);border-radius:10px;color:var(--red)}
+.chat{display:grid;gap:10px;margin:12px 0}
+.msg{padding:12px 14px;border-radius:12px;max-width:85%;white-space:pre-wrap}
+.msg.u{background:var(--blue);color:#fff;justify-self:end}
+.msg.a{background:var(--panel);border:1px solid var(--line)}
+.bnav{display:none}
+@media(max-width:760px){
+ nav{display:none}
+ .bnav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;bottom:0;left:0;right:0;background:#2b3035;z-index:6;padding-bottom:env(safe-area-inset-bottom)}
+ .bnav a{color:#c9ced4;text-decoration:none;text-align:center;font-size:12px;font-weight:600;padding:8px 2px;min-height:56px;display:flex;flex-direction:column;align-items:center;gap:2px}
+ .bnav a.on{color:#1c8cf0}
+ .bnav svg{width:22px;height:22px}
+ .desp{grid-template-columns:1fr 1fr;}
+ .ag{grid-template-columns:60px minmax(0,1fr)}.ag>.row{grid-column:2}
+ .acts{display:grid;grid-template-columns:1fr 1fr}
+ .grid{grid-template-columns:1fr 1fr;gap:10px}.grid .hero{grid-column:1/-1}.kpi .v{font-size:20px}
+ .desp input:nth-child(2){grid-column:1/-1;order:-1}
+}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute)}.stack td:empty{display:none}.stack td.n{text-align:start}}
+@media(prefers-reduced-motion:no-preference){.car,.btn,.chip{transition:border-color .15s,transform .15s}.btn:active{transform:scale(.98)}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header><div class="top">
+ <div class="logo"><b>B</b> MOTORS<small>Gestão</small></div>
+ <nav id="nav"></nav>
+</div></header>
+<main id="app"><p class="sub">Carregando seus dados…</p></main>
+<div class="bnav" id="bnav"></div>
+<div class="sheet" id="sheet"><div class="box" id="box"></div></div>
+
+<script>
+{
+const VIEWS=[
+ ['painel','Painel','M3 13h8V3H3zm0 8h8v-6H3zm10 0h8V11h-8zm0-18v6h8V3z'],
+ ['estoque','Estoque','M5 17h14M6 17l1.5-6h9L18 17M7 17v2M17 17v2M8 14h.01M16 14h.01M9 11l1-3h4l1 3'],
+ ['financeiro','Financeiro','M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6'],
+ ['agenda','Agenda','M4 5h16v16H4zM4 9h16M8 3v4M16 3v4'],
+ ['assistente','Assistente','M4 5h16v11H8l-4 4z']];
+const CATS_S=['Aluguel','Água e luz','Internet e telefone','Salários e comissões','Marketing e anúncios','Taxas, alvarás e IPVA','Documentação e despachante','Combustível','Contador','Outras despesas'];
+const CATS_E=['Comissão de financiamento','Serviços','Outras receitas'];
+const DESP_SUG=['Lavagem / polimento','Mecânica','Funilaria e pintura','Pneus','Documentação / transferência','Vistoria','Combustível','Comissão'];
+const AG_TIPOS=['Visita de cliente','Test drive','Avaliação de carro','Vistoria','Transferência / cartório','Pagamento','Entrega de carro','Outro'];
+
+let S={carros:[],lanc:[],ag:[],config:[],contas:[]},db=null,base='',demo=false,loaded=false,real=null;
+let view='painel',filtro='estoque',busca='',mesSel=mesAtual(),chat=[];
+
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const brl=v=>(Number(v)||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
+const num=s=>{if(typeof s==='number')return s;s=String(s||'').replace(/[R$\s]/g,'');if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');else if(/^\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');return parseFloat(s)||0};
+function hoje(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function addDias(n){const d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function mesAtual(){return hoje().slice(0,7)}
+const pd=s=>{const[a,m,d]=String(s).split('-').map(Number);return new Date(a,(m||1)-1,d||1)};
+const dbr=s=>s?pd(s).toLocaleDateString('pt-BR'):'—';
+const MESES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+const mesNome=m=>{const[a,mm]=m.split('-');return MESES[+mm-1]+'/'+a.slice(2)};
+const mesLongo=m=>{const[a,mm]=m.split('-');return pd(m+'-01').toLocaleDateString('pt-BR',{month:'long'})+' de '+a};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const dias=(a,b)=>Math.max(0,Math.round((pd(b||hoje())-pd(a))/864e5));
+
+const custoDesp=c=>(c.despesas||[]).reduce((t,d)=>t+num(d.v),0);
+const custoTotal=c=>num(c.valorCompra)+custoDesp(c)+num(c.transf);
+const lucroCarro=c=>c.status==='vendido'?num(c.valorVenda)-custoTotal(c)-custoVenda(c)-impostoCarro(c):null;
+const nomeCarro=c=>[c.marca,c.modelo,c.versao].filter(Boolean).join(' ')+(c.ano?' '+c.ano:'');
+const contas=()=>demo?DEMO.contas:S.contas;
+const carros=()=>demo?DEMO.carros:S.carros, lancs=()=>demo?DEMO.lanc:S.lanc, ags=()=>demo?DEMO.ag:S.ag;
+const CFG0={id:'geral',regime:'nenhum',aliquota:6,base:'venda',transfPadrao:0,comissaoPct:0};
+const cfg=()=>({...CFG0,...((demo?DEMO.config:S.config).find(x=>x.id==='geral')||{})});
+/* Simples Nacional, Anexo I (comércio), LC 123/2006 com redação da LC 155/2016 */
+const FAIXAS=[[180000,4,0],[360000,7.3,5940],[720000,9.5,13860],[1800000,10.7,22500],[3600000,14.3,87300],[4800000,19,378000]];
+function fatMes(m){return carros().filter(c=>c.status==='vendido'&&(c.dataVenda||'').startsWith(m)).reduce((t,c)=>t+num(c.valorVenda),0)+lancs().filter(l=>l.tipo==='entrada'&&(l.data||'').startsWith(m)).reduce((t,l)=>t+num(l.valor),0)}
+function mesesAntes(m,n){const[a,mm]=m.split('-').map(Number);const r=[];for(let i=n;i>=1;i--){const x=new Date(a,mm-1-i,1);r.push(x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0'))}return r}
+function primeiroMes(){const d=[...carros().flatMap(c=>[c.dataCompra,c.dataVenda]),...lancs().map(l=>l.data)].filter(Boolean).sort();return d.length?d[0].slice(0,7):null}
+function rbt12(m){const ant=mesesAntes(m,12),pm=primeiroMes();const val=ant.filter(k=>pm&&k>=pm);const soma=val.reduce((t,k)=>t+fatMes(k),0);
+ if(val.length&&val.length<12)return{v:soma/val.length*12,est:true};return{v:soma,est:false}}
+function aliqSimples(rbt){if(rbt<=FAIXAS[0][0])return 4;const f=FAIXAS.find(x=>rbt<=x[0])||FAIXAS[FAIXAS.length-1];return (rbt*f[1]/100-f[2])/rbt*100}
+function aliqMes(m){const c=cfg();if(c.regime==='nenhum')return 0;return c.regime==='simples'?aliqSimples(rbt12(m).v):num(c.aliquota)}
+const baseLbl=()=>cfg().regime==='fixo'&&cfg().base==='margem'?'sobre a margem (venda − compra)':'sobre o valor da venda';
+function impostoCarro(c,m){if(c.status!=='vendido')return 0;const k=cfg(),a=aliqMes(m||(c.dataVenda||hoje()).slice(0,7))/100;
+ const b=k.regime==='fixo'&&k.base==='margem'?Math.max(0,num(c.valorVenda)-num(c.valorCompra)):num(c.valorVenda);return Math.round(b*a)}
+const custoVenda=c=>c.status==='vendido'?(c.custosVenda||[]).reduce((t,d)=>t+num(d.v),0)+Math.round(num(c.valorVenda)*num(c.comissaoPct)/100):0;
+const taxOn=()=>cfg().regime!=='nenhum';
+const pct=v=>(Math.round(v*100)/100).toLocaleString('pt-BR')+'%';
+
+function resumoMes(m){
+ const vend=carros().filter(c=>c.status==='vendido'&&(c.dataVenda||'').startsWith(m));
+ const fatCarros=vend.reduce((t,c)=>t+num(c.valorVenda),0);
+ const aliq=aliqMes(m);
+ const impCarros=vend.reduce((t,c)=>t+impostoCarro(c,m),0);
+ const lucroCarros=vend.reduce((t,c)=>t+num(c.valorVenda)-custoTotal(c)-custoVenda(c),0);
+ const custosVendaMes=vend.reduce((t,c)=>t+custoVenda(c),0);
+ const L=lancs().filter(l=>(l.data||'').startsWith(m));
+ const ent=L.filter(l=>l.tipo==='entrada').reduce((t,l)=>t+num(l.valor),0);
+ const sai=L.filter(l=>l.tipo==='saida').reduce((t,l)=>t+num(l.valor),0);
+ const compras=carros().filter(c=>(c.dataCompra||'').startsWith(m)).reduce((t,c)=>t+num(c.valorCompra),0);
+ const k=cfg();const impEnt=Math.round(ent*aliq/100);
+ const imposto=impCarros+impEnt;
+ return {vend,fat:fatCarros+ent,fatCarros,lucroCarros,ent,sai,imposto,aliq,custosVendaMes,lucro:lucroCarros+ent-sai-imposto,compras};
+}
+function ultimosMeses(n){const r=[];const d=new Date();d.setDate(1);for(let i=n-1;i>=0;i--){const x=new Date(d.getFullYear(),d.getMonth()-i,1);r.push(x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0'))}return r}
+
+/* ---------- dados de exemplo (só na tela, não salva) ---------- */
+const DEMO=(()=>{const m=(k,d)=>{const x=new Date();if(k===0)d=Math.min(d,x.getDate());x.setDate(1);x.setMonth(x.getMonth()-k);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(d).padStart(2,'0')};
+ const c=(o)=>({id:uid(),...o});
+ return{carros:[
+  c({marca:'Volkswagen',modelo:'Polo',versao:'1.0 TSI',ano:'2021',placa:'ABC1D23',cor:'Prata',km:'48000',dataCompra:m(0,3),valorCompra:62000,precoAnuncio:74900,status:'estoque',despesas:[{d:m(0,4),desc:'Lavagem / polimento',v:350},{d:m(0,6),desc:'Pneus',v:1600}]}),
+  c({marca:'Chevrolet',modelo:'Onix',versao:'LT 1.0',ano:'2020',placa:'DEF2G34',cor:'Branco',km:'61000',dataCompra:m(2,10),valorCompra:51000,precoAnuncio:59900,status:'estoque',despesas:[{d:m(2,12),desc:'Mecânica',v:1200}]}),
+  c({marca:'Fiat',modelo:'Toro',versao:'Freedom 1.8',ano:'2019',placa:'GHI3J45',cor:'Cinza',km:'83000',dataCompra:m(0,8),valorCompra:88000,precoAnuncio:99900,status:'reservado',despesas:[{d:m(0,9),desc:'Funilaria e pintura',v:2400}]}),
+  c({marca:'Hyundai',modelo:'HB20',versao:'Comfort 1.0',ano:'2019',placa:'JKL4M56',cor:'Preto',km:'70000',dataCompra:m(1,5),valorCompra:47000,precoAnuncio:55900,status:'vendido',dataVenda:m(0,2),valorVenda:54500,cliente:'Cliente exemplo',despesas:[{d:m(1,6),desc:'Documentação / transferência',v:900},{d:m(1,7),desc:'Lavagem / polimento',v:300}]}),
+  c({marca:'Toyota',modelo:'Corolla',versao:'XEi 2.0',ano:'2018',placa:'MNO5P67',cor:'Branco',km:'95000',dataCompra:m(2,1),valorCompra:79000,precoAnuncio:92000,status:'vendido',dataVenda:m(1,15),valorVenda:89900,despesas:[{d:m(2,3),desc:'Mecânica',v:1800}]}),
+  c({marca:'Jeep',modelo:'Renegade',versao:'Sport 1.8',ano:'2018',placa:'QRS6T78',cor:'Vermelho',km:'88000',dataCompra:m(3,4),valorCompra:69000,precoAnuncio:79900,status:'vendido',dataVenda:m(2,20),valorVenda:78000,despesas:[{d:m(3,6),desc:'Pneus',v:2000}]}),
+  c({marca:'Honda',modelo:'Fit',versao:'EX 1.5',ano:'2016',placa:'TUV7X89',cor:'Azul',km:'110000',dataCompra:m(4,2),valorCompra:52000,precoAnuncio:62900,status:'vendido',dataVenda:m(3,9),valorVenda:61000,despesas:[{d:m(4,3),desc:'Mecânica',v:900}]}),
+  c({marca:'Renault',modelo:'Kwid',versao:'Zen',ano:'2020',placa:'WXY8Z90',cor:'Branco',km:'52000',dataCompra:m(4,20),valorCompra:36000,precoAnuncio:42900,status:'estoque',despesas:[]})],
+ lanc:[0,1,2,3,4,5].flatMap(k=>[
+  {id:uid(),tipo:'saida',cat:'Aluguel',desc:'Aluguel do pátio',valor:4500,data:m(k,5)},
+  {id:uid(),tipo:'saida',cat:'Água e luz',desc:'Conta de luz',valor:380,data:m(k,10)},
+  {id:uid(),tipo:'saida',cat:'Marketing e anúncios',desc:'Anúncios Instagram',valor:600,data:m(k,12)},
+  {id:uid(),tipo:'entrada',cat:'Comissão de financiamento',desc:'Retorno de financiamento',valor:k%2?800:1400,data:m(k,25)}]),
+ config:[],
+ contas:[{id:uid(),tipo:'receber',desc:'Repasse do financiamento: HB20',quem:'Banco',valor:30000,venc:addDias(3),pago:false},
+  {id:uid(),tipo:'receber',desc:'Parcela do cliente',quem:'Cliente exemplo',valor:2500,venc:addDias(-2),pago:false},
+  {id:uid(),tipo:'pagar',desc:'Aluguel do pátio',quem:'Imobiliária',valor:4500,venc:addDias(5),pago:false,cat:'Aluguel',lancar:true},
+  {id:uid(),tipo:'pagar',desc:'Parcela da compra do Toro',quem:'Antigo dono',valor:20000,venc:addDias(12),pago:false,cat:'Compra de carro (parcela)',lancar:false}],
+ ag:[{id:uid(),data:hoje(),hora:'10:00',tipo:'Test drive',cliente:'Cliente exemplo',tel:'',obs:'Polo prata',feito:false},
+  {id:uid(),data:hoje(),hora:'15:30',tipo:'Avaliação de carro',cliente:'Cliente exemplo 2',tel:'',obs:'Quer vender um Gol 2017',feito:false},
+  {id:uid(),data:(()=>{const d=new Date();d.setDate(d.getDate()+2);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')})(),hora:'09:00',tipo:'Transferência / cartório',cliente:'',tel:'',obs:'Toro reservada',feito:false}]};
+})();
+
+/* ---------- salvar ---------- */
+const LKEY='bmotors-gestao-v1';
+function saveLocal(){try{localStorage.setItem(LKEY,JSON.stringify(S))}catch(e){}}
+async function salvar(col,obj){
+ if(demo){const arr=DEMO[col];const i=arr.findIndex(x=>x.id===obj.id);i>=0?arr[i]=obj:arr.push(obj);render();return}
+ const arr=S[col];const i=arr.findIndex(x=>x.id===obj.id);i>=0?arr[i]=obj:arr.push(obj);render();
+ if(db){try{await db.doc(base+col+'/'+obj.id).set(obj)}catch(e){toast('Não consegui salvar agora. Tente de novo.')}}
+ else saveLocal();
+}
+async function apagar(col,id){
+ if(demo){DEMO[col]=DEMO[col].filter(x=>x.id!==id);render();return}
+ S[col]=S[col].filter(x=>x.id!==id);render();
+ if(db){try{await db.doc(base+col+'/'+id).delete()}catch(e){toast('Não consegui apagar agora.')}}else saveLocal();
+}
+function toast(t){document.querySelectorAll('.toast').forEach(x=>x.remove());const d=document.createElement('div');d.className='toast';d.textContent=t;d.style.cssText='position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#2b3035;color:#fff;padding:12px 18px;border-radius:10px;z-index:30;font-weight:600';document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
+
+/* ---------- navegação ---------- */
+function navHtml(){
+ const ic=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${p}"/></svg>`;
+ const vv=view==='impostos'||view==='contas'?'financeiro':view;
+ $('nav').innerHTML=VIEWS.map(([k,t])=>`<a href="#${k}" class="${vv===k?'on':''}">${t}</a>`).join('');
+ $('bnav').innerHTML=VIEWS.map(([k,t,p])=>`<a href="#${k}" class="${vv===k?'on':''}">${ic(p)}${t}</a>`).join('');
+}
+function route(){const h=location.hash.slice(1);view=VIEWS.some(v=>v[0]===h)||h==='impostos'||h==='contas'?h:'painel';render();window.scrollTo(0,0)}
+addEventListener('hashchange',route);
+
+function render(){
+ navHtml();
+ if(!loaded){return}
+ const top=demo?`<div class="banner"><b>Você está vendo dados de exemplo.</b> Nada disso é salvo. <button class="btn sm" data-a="demo-off">Voltar aos meus dados</button></div>`:'';
+ const v={painel,estoque,financeiro,agenda,assistente,impostos,contasView}[view==='contas'?'contasView':view]();
+ $('app').innerHTML=top+v;
+ if(view==='assistente'){const c=$('chatbox');if(c)c.scrollTop=c.scrollHeight}
+}
+
+/* ---------- PAINEL ---------- */
+function painel(){
+ const m=mesAtual(),r=resumoMes(m);
+ const est=carros().filter(c=>c.status!=='vendido');
+ const investido=est.reduce((t,c)=>t+custoTotal(c),0);
+ const anunciado=est.reduce((t,c)=>t+num(c.precoAnuncio),0);
+ const parados=est.filter(c=>dias(c.dataCompra)>=60).sort((a,b)=>dias(b.dataCompra)-dias(a.dataCompra));
+ const proximos=ags().filter(a=>!a.feito&&a.data>=hoje()).sort((a,b)=>(a.data+a.hora).localeCompare(b.data+b.hora)).slice(0,5);
+ const meses=ultimosMeses(6).map(k=>({k,...resumoMes(k)}));
+ const max=Math.max(1,...meses.map(x=>x.fat));
+ const vazio=!carros().length&&!lancs().length&&!ags().length&&!contas().length;
+ return `<h1>${r.lucro>=0?'Lucro de '+brl(r.lucro):'Prejuízo de '+brl(-r.lucro)} em ${mesLongo(m).split(' de ')[0]}</h1>
+ <p class="sub">${r.vend.length} ${r.vend.length===1?'carro vendido':'carros vendidos'} no mês · ${est.length} no estoque · ${brl(investido)} investidos</p>
+ <div class="row acts" style="margin-bottom:16px"><button class="btn" data-a="novo-carro">+ Cadastrar carro</button><button class="btn" data-a="vender">Vender carro / troca</button><button class="btn g" data-a="nova-conta" data-id="receber">+ Conta a receber</button><button class="btn g" data-a="nova-conta" data-id="pagar">+ Conta a pagar</button></div>
+ ${vazio?`<div class="card empty"><b>Seu sistema está vazio</b>Comece cadastrando um carro do estoque, ou veja como fica com dados de exemplo.<div class="row" style="justify-content:center;margin-top:14px"><button class="btn" data-a="novo-carro">Cadastrar carro</button><button class="btn g" data-a="demo-on">Ver com dados de exemplo</button></div></div>`:''}
+ <div class="grid">
+  <div class="card kpi hero"><div class="l">Faturamento do mês</div><div class="v">${brl(r.fat)}</div><div class="s">Vendas ${brl(r.fatCarros)} + outras entradas ${brl(r.ent)}</div></div>
+  <div class="card kpi"><div class="l">Lucro do mês</div><div class="v ${r.lucro>=0?'pos':'neg'}">${brl(r.lucro)}</div><div class="s">Lucro nos carros ${brl(r.lucroCarros)} − despesas da loja ${brl(r.sai)}${r.imposto?' − impostos '+brl(r.imposto):''}</div></div>
+  <div class="card kpi"><div class="l">Dinheiro no estoque</div><div class="v">${brl(investido)}</div><div class="s">${est.length} carros · anunciados por ${brl(anunciado)}</div></div>
+  <div class="card kpi"><div class="l">Lucro esperado do estoque</div><div class="v">${brl(anunciado-investido)}</div><div class="s">se vender tudo pelo preço anunciado</div></div>
+ </div>
+ <div class="two">
+  <div class="card"><h2>Faturamento e lucro, últimos 6 meses</h2><div class="bars">${meses.map(x=>`<div class="bar"><span>${mesNome(x.k)}</span><div class="tr"><div class="fa" style="width:${x.fat/max*100}%"></div><div class="fl" style="width:${Math.max(0,x.lucro)/max*100}%"></div></div><span class="v">${brl(x.fat)}<br><small class="${x.lucro>=0?'pos':'neg'}">${brl(x.lucro)}</small></span></div>`).join('')}</div>
+  <div class="legend"><i style="background:var(--blue)"></i>Faturamento <i style="background:var(--green)"></i>Lucro</div></div>
+  <div class="card"><h2>Próximos compromissos</h2>${proximos.length?proximos.map(agItem).join(''):`<div class="empty">Nenhum compromisso marcado.<div style="margin-top:10px"><button class="btn sm" data-a="novo-ag">Marcar compromisso</button></div></div>`}</div>
+ </div>
+ <div class="two"><div class="card"><h2>Contas até ${dbr(addDias(7)).slice(0,5)}</h2>${(()=>{const l=contas().filter(x=>!x.pago&&x.venc<=addDias(7)).sort((a,b)=>a.venc.localeCompare(b.venc));return l.length?l.map(contaItem).join('')+`<p style="margin:10px 0 0"><a href="#contas" style="color:var(--blue2);font-weight:700">Ver todas as contas</a></p>`:'<p class="sub" style="margin:0">Nada vencendo nos próximos 7 dias.</p>'})()}</div>
+ <div class="card"><h2>Carros parados há mais de 60 dias</h2>${parados.length?`<table class="stack"><thead><tr><th>Carro</th><th class="n">Dias</th><th class="n">Custo</th><th class="n">Anúncio</th></tr></thead><tbody>${parados.map(c=>`<tr><td><a href="#" data-a="ver-carro" data-id="${esc(c.id)}" style="color:var(--blue2);font-weight:700">${esc(nomeCarro(c))}</a></td><td class="n warn">${dias(c.dataCompra)}</td><td class="n">${brl(custoTotal(c))}</td><td class="n">${brl(c.precoAnuncio)}</td></tr>`).join('')}</tbody></table>`:'<p class="sub" style="margin:0">Nenhum. Seu estoque está girando bem.</p>'}</div></div>`;
+}
+
+/* ---------- ESTOQUE ---------- */
+function estoque(){
+ const all=carros();
+ const cnt=s=>all.filter(c=>s==='todos'||c.status===s).length;
+ let L=all.filter(c=>filtro==='todos'||c.status===filtro);
+ if(busca){const b=busca.toLowerCase();L=L.filter(c=>(nomeCarro(c)+' '+(c.placa||'')+' '+(c.cor||'')).toLowerCase().includes(b))}
+ L.sort((a,b)=>(b.dataVenda||b.dataCompra||'').localeCompare(a.dataVenda||a.dataCompra||''));
+ return `<div class="row" style="justify-content:space-between"><div><h1>Estoque</h1><p class="sub">Toque num carro para lançar despesas, reservar ou vender.</p></div><button class="btn" data-a="novo-carro">+ Novo carro</button></div>
+ <div class="chips">${[['estoque','Em estoque'],['reservado','Reservados'],['vendido','Vendidos'],['todos','Todos']].map(([k,t])=>`<button class="chip ${filtro===k?'on':''}" data-a="filtro" data-id="${k}">${t} (${cnt(k)})</button>`).join('')}</div>
+ <input id="busca" placeholder="Buscar por modelo, placa ou cor" value="${esc(busca)}" style="margin-bottom:14px" aria-label="Buscar carro">
+ ${L.length?`<div class="cars">${L.map(carCard).join('')}</div>`:`<div class="card empty"><b>Nenhum carro aqui</b>${all.length?'Mude o filtro acima.':'Cadastre o primeiro carro que você comprou.'}<div style="margin-top:12px"><button class="btn" data-a="novo-carro">Cadastrar carro</button></div></div>`}`;
+}
+function carCard(c){
+ const lc=lucroCarro(c),prev=num(c.precoAnuncio)-custoTotal(c),st={estoque:'Em estoque',reservado:'Reservado',vendido:'Vendido'}[c.status];
+ return `<button class="card car" data-a="ver-carro" data-id="${esc(c.id)}">
+ <div class="row" style="justify-content:space-between;width:100%"><span class="tag ${esc(c.status)}">${st}</span><span class="m">${c.status==='vendido'?'vendido em '+dbr(c.dataVenda):dias(c.dataCompra)+' dias na loja'}</span></div>
+ <div class="t">${esc(nomeCarro(c))}</div><div class="m">${esc([c.placa,c.cor,c.km?Number(num(c.km)).toLocaleString('pt-BR')+' km':''].filter(Boolean).join(' · '))}</div>
+ <div class="nums" style="width:100%"><span>Custo total</span><span>${brl(custoTotal(c))}</span>
+ ${c.status==='vendido'?`<span>Vendido por</span><span>${brl(c.valorVenda)}</span><span>${taxOn()?'Custos venda + imposto':'Custos da venda'}</span><span>${brl(custoVenda(c)+impostoCarro(c))}</span><span>Lucro líquido</span><span class="${lc>=0?'pos':'neg'}">${brl(lc)}</span>`:`<span>Anúncio</span><span>${brl(c.precoAnuncio)}</span><span>Margem prevista</span><span class="${prev>=0?'pos':'neg'}">${brl(prev)}</span>`}</div></button>`;
+}
+function formCarro(c){
+ c=c||{status:'estoque',dataCompra:hoje(),despesas:[],transf:cfg().transfPadrao||''};
+ if(c._vender)c={...c,status:'vendido'};
+ const dl=`<datalist id="dsug">${DESP_SUG.map(x=>`<option value="${x}">`).join('')}</datalist><datalist id="cvsug">${['Transferência / despachante','Vistoria','Garantia','Comissão de indicação','Frete / entrega','Taxa do financiamento'].map(x=>`<option value="${x}">`).join('')}</datalist>`;
+ return `<h2>${c.id?esc(nomeCarro(c)):'Novo carro'}<button class="x-close" data-a="fechar" aria-label="Fechar">×</button></h2>
+ <form id="fc" data-id="${esc(c.id||'')}"><div class="f">
+ <label>Marca<input id="c_marca" value="${esc(c.marca)}" required placeholder="Ex.: Volkswagen"></label>
+ <label>Modelo<input id="c_modelo" value="${esc(c.modelo)}" required placeholder="Ex.: Polo"></label>
+ <label>Versão<input id="c_versao" value="${esc(c.versao)}" placeholder="Ex.: 1.0 TSI"></label>
+ <label>Ano<input id="c_ano" value="${esc(c.ano)}" inputmode="numeric" placeholder="2021"></label>
+ <label>Placa<input id="c_placa" value="${esc(c.placa)}" style="text-transform:uppercase"></label>
+ <label>Cor<input id="c_cor" value="${esc(c.cor)}"></label>
+ <label>Km<input id="c_km" value="${esc(c.km)}" inputmode="numeric"></label>
+ <label>Situação<select id="c_status">${[['estoque','Em estoque'],['reservado','Reservado'],['vendido','Vendido']].map(([k,t])=>`<option value="${k}" ${c.status===k?'selected':''}>${t}</option>`).join('')}</select></label>
+ </div>
+ <h2 style="margin-top:20px">Compra</h2><div class="f">
+ <label>Data da compra<input id="c_dataCompra" type="date" value="${esc(c.dataCompra)}"></label>
+ <label>Valor pago (R$)<input id="c_valorCompra" inputmode="decimal" value="${c.valorCompra?esc(c.valorCompra):''}" placeholder="45.000"></label>
+ <label>Custo de transferência (R$)<input id="c_transf" inputmode="decimal" value="${num(c.transf)?esc(c.transf):''}" placeholder="Ex.: 800"></label>
+ <label>Preço de anúncio (R$)<input id="c_precoAnuncio" inputmode="decimal" value="${c.precoAnuncio?esc(c.precoAnuncio):''}" placeholder="52.900"></label>
+ </div>
+ <h2 style="margin-top:20px">Preparação do carro</h2><p class="sub" style="margin-top:-8px">Lavagem, mecânica, pneus, documentação… entram no custo e no lucro.</p>
+ <div id="despList">${(c.despesas||[]).map(despRow).join('')}</div>${dl}
+ <button type="button" class="btn g sm" data-a="add-desp">+ Adicionar despesa</button>
+ <div id="vendaBox" style="display:${c.status==='vendido'?'block':'none'}"><h2 style="margin-top:20px">Venda</h2><div class="f">
+ <label>Data da venda<input id="c_dataVenda" type="date" value="${esc(c.dataVenda||hoje())}"></label>
+ <label>Valor da venda (R$)<input id="c_valorVenda" inputmode="decimal" value="${c.valorVenda?esc(c.valorVenda):''}"></label>
+ <label>Cliente<input id="c_cliente" value="${esc(c.cliente)}"></label>
+ <label>Comissão do vendedor (%)<input id="c_comissaoPct" inputmode="decimal" value="${esc(c.comissaoPct??cfg().comissaoPct)}"></label></div>
+ <h2 style="margin-top:16px;font-size:17px">Custos da venda</h2><p class="sub" style="margin-top:-8px">Vistoria, garantia, frete, comissão de indicação… (a transferência fica lá em cima, na compra).</p>
+ <div id="cvList">${(c.custosVenda||custosPadrao()).map(cvRow).join('')}</div>
+ <button type="button" class="btn g sm" data-a="add-cv">+ Adicionar custo da venda</button>
+ <h2 style="margin-top:16px;font-size:17px">Como o cliente pagou</h2>
+ <label style="display:flex;gap:10px;align-items:center;color:var(--ink);font-size:16px;min-height:44px"><input type="checkbox" id="c_temTroca" style="width:22px;min-height:22px" ${c.troca&&num(c.troca.valor)?'checked':''}> Recebi um carro na troca</label>
+ <div id="trocaBox" style="display:${c.troca&&num(c.troca.valor)?'block':'none'}"><div class="f">
+ <label>Marca<input id="t_marca" value="${esc(c.troca?.marca)}"></label><label>Modelo<input id="t_modelo" value="${esc(c.troca?.modelo)}"></label>
+ <label>Ano<input id="t_ano" value="${esc(c.troca?.ano)}" inputmode="numeric"></label><label>Placa<input id="t_placa" value="${esc(c.troca?.placa)}" style="text-transform:uppercase"></label>
+ <label>Valor que paguei na troca (R$)<input id="t_valor" inputmode="decimal" value="${num(c.troca?.valor)?esc(c.troca.valor):''}"></label></div>
+ <p class="sub" style="font-size:14px;margin:6px 0 0">Ao salvar, esse carro entra sozinho no seu estoque com esse valor de compra.</p></div>
+ ${(()=>{const g=pgtoDe(c);return `<div class="f" style="margin-top:8px"><label>Forma de pagamento<select id="p_tipo"><option value="avista" ${g.tipo==='avista'?'selected':''}>À vista</option><option value="financiado" ${g.tipo==='financiado'?'selected':''}>Financiado pelo banco</option><option value="parcelado" ${g.tipo==='parcelado'?'selected':''}>Parcelado direto comigo</option></select></label>
+ <label class="pg-ent">Entrada em dinheiro (R$)<input id="p_entrada" inputmode="decimal" value="${num(g.entrada)?esc(g.entrada):''}" placeholder="0"></label>
+ <label class="pg-fin">Valor financiado (R$)<input id="p_finValor" inputmode="decimal" value="${num(g.finValor)?esc(g.finValor):''}"></label>
+ <label class="pg-fin">Quando o banco paga<input id="p_finData" type="date" value="${esc(g.finData||'')}"></label>
+ <label class="pg-par">Número de parcelas<input id="p_parcelas" inputmode="numeric" value="${num(g.parcelas)||''}" placeholder="Ex.: 10"></label>
+ <label class="pg-par">Valor de cada parcela (R$)<input id="p_valorParcela" inputmode="decimal" value="${num(g.valorParcela)?esc(g.valorParcela):''}"></label>
+ <label class="pg-par">1ª parcela vence em<input id="p_primeira" type="date" value="${esc(g.primeira||'')}"></label></div>
+ <p class="sub pg-info" style="font-size:14px;margin:6px 0 0">O que você ainda vai receber vira conta a receber no Financeiro, uma por mês no caso das parcelas.</p>`})()}</div>
+ <label style="margin-top:14px">Observações<textarea id="c_obs" rows="2">${esc(c.obs)}</textarea></label>
+ <div id="resumoCarro" class="card" style="margin-top:14px"></div>
+ <div class="row" style="margin-top:16px;justify-content:space-between"><div class="row">${c.id?`<button type="button" class="btn r" data-a="del-carro" data-id="${esc(c.id)}">Excluir</button>`:''}</div><div class="row"><button type="button" class="btn g" data-a="fechar">Cancelar</button><button class="btn">Salvar carro</button></div></div></form>`;
+}
+function pgtoDe(c){return c.pgto||(num(c.aReceber)?{tipo:'financiado',entrada:0,finValor:c.aReceber,finData:c.vencReceber}:{tipo:'avista'})}
+function mesMais(d,i){const[a,m,dd]=d.split('-').map(Number);const x=new Date(a,m-1+i,1);const ult=new Date(x.getFullYear(),x.getMonth()+1,0).getDate();return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(Math.min(dd,ult)).padStart(2,'0')}
+function custosPadrao(){return[]}
+function cvRow(d){d=d||{desc:'',v:''};return `<div class="desp cv" style="grid-template-columns:minmax(0,1fr) 120px 44px"><input list="cvsug" value="${esc(d.desc)}" placeholder="O que foi" aria-label="Custo da venda"><input inputmode="decimal" value="${d.v?esc(d.v):''}" placeholder="R$" aria-label="Valor"><button type="button" data-a="rm-desp" aria-label="Remover">×</button></div>`}
+function despRow(d){d=d||{d:hoje(),desc:'',v:''};return `<div class="desp"><input type="date" value="${esc(d.d)}" aria-label="Data"><input list="dsug" value="${esc(d.desc)}" placeholder="O que foi" aria-label="Descrição"><input inputmode="decimal" value="${d.v?esc(d.v):''}" placeholder="R$" aria-label="Valor"><button type="button" data-a="rm-desp" aria-label="Remover despesa">×</button></div>`}
+function lerCarro(){
+ const g=k=>$('c_'+k).value.trim(),id=$('fc').dataset.id;
+ const despesas=[...document.querySelectorAll('#despList .desp:not(.cv)')].map(r=>{const i=r.querySelectorAll('input');return{d:i[0].value,desc:i[1].value.trim(),v:num(i[2].value)}}).filter(d=>d.desc||d.v);
+ const c={id:id||uid(),marca:g('marca'),modelo:g('modelo'),versao:g('versao'),ano:g('ano'),placa:g('placa').toUpperCase(),cor:g('cor'),km:g('km'),status:g('status'),dataCompra:g('dataCompra'),valorCompra:num(g('valorCompra')),transf:num(g('transf')),precoAnuncio:num(g('precoAnuncio')),despesas,obs:g('obs')};
+ if(c.status==='vendido'){c.dataVenda=g('dataVenda');c.valorVenda=num(g('valorVenda'));c.cliente=g('cliente');c.comissaoPct=num(g('comissaoPct'));const pt=$('p_tipo').value;c.pgto={tipo:pt,entrada:pt==='avista'?0:num($('p_entrada').value),finValor:pt==='financiado'?num($('p_finValor').value):0,finData:$('p_finData').value,parcelas:pt==='parcelado'?Math.round(num($('p_parcelas').value)):0,valorParcela:pt==='parcelado'?num($('p_valorParcela').value):0,primeira:$('p_primeira').value};delete c.aReceber;delete c.vencReceber;
+  const ant=find('carros',c.id);c.troca=$('c_temTroca').checked&&num($('t_valor').value)?{id:ant?.troca?.id||'',marca:$('t_marca').value.trim(),modelo:$('t_modelo').value.trim(),ano:$('t_ano').value.trim(),placa:$('t_placa').value.trim().toUpperCase(),valor:num($('t_valor').value)}:null;
+  c.custosVenda=[...document.querySelectorAll('#cvList .desp')].map(r=>{const i=r.querySelectorAll('input');return{desc:i[0].value.trim(),v:num(i[1].value)}}).filter(d=>d.desc||d.v)}
+ return c;
+}
+function atualizaResumoCarro(){
+ if(!$('fc'))return;const c=lerCarro();{const t=$('p_tipo').value;document.querySelectorAll('.pg-ent').forEach(e=>e.style.display=t==='avista'?'none':'');document.querySelectorAll('.pg-fin').forEach(e=>e.style.display=t==='financiado'?'':'none');document.querySelectorAll('.pg-par').forEach(e=>e.style.display=t==='parcelado'?'':'none');$('fc').querySelector('.pg-info').style.display=t==='avista'?'none':''}$('vendaBox').style.display=c.status==='vendido'?'block':'none';$('trocaBox').style.display=$('c_temTroca').checked?'block':'none';
+ const ct=custoTotal(c);
+ if(c.status==='vendido'){const cv=(c.custosVenda||[]).reduce((t,d)=>t+num(d.v),0),com=Math.round(num(c.valorVenda)*num(c.comissaoPct)/100),imp=impostoCarro(c),lc=lucroCarro(c),m=(c.dataVenda||hoje()).slice(0,7);
+  $('resumoCarro').innerHTML=`<h2 style="font-size:17px">Conta da venda</h2><div class="nums"><span>Vendido por</span><span>${brl(c.valorVenda)}</span><span>− Valor pago</span><span>${brl(c.valorCompra)}</span><span>− Preparação do carro</span><span>${brl(custoDesp(c))}</span>${num(c.transf)?`<span>− Transferência</span><span>${brl(c.transf)}</span>`:''}<span>− Custos da venda</span><span>${brl(cv)}</span>${com?`<span>− Comissão (${pct(num(c.comissaoPct))})</span><span>${brl(com)}</span>`:''}${taxOn()?`<span>− Imposto (${pct(aliqMes(m))} ${baseLbl()})</span><span>${brl(imp)}</span>`:''}<span style="font-weight:800">= Lucro líquido</span><span class="${lc>=0?'pos':'neg'}" style="font-size:18px">${brl(lc)}${c.valorVenda?' ('+Math.round(lc/c.valorVenda*100)+'% da venda)':''}</span></div>
+  ${(()=>{const g=pgtoDe(c),tr=num(c.troca?.valor),resto=num(c.valorVenda)-tr;let h='';
+   if(tr)h+=`<span>Carro na troca</span><span>${brl(tr)}</span>`;
+   if(g.tipo==='avista')h+=`<span>Dinheiro na hora</span><span>${brl(resto)}</span>`;
+   else{h+=`<span>Entrada</span><span>${brl(g.entrada)}</span>`;
+    if(g.tipo==='financiado')h+=`<span>Financiado (banco paga${g.finData?' em '+dbr(g.finData):''})</span><span>${brl(g.finValor)}</span>`;
+    else h+=`<span>${num(g.parcelas)||0}x de ${brl(g.valorParcela)}</span><span>${brl(num(g.parcelas)*num(g.valorParcela))}</span>`;
+    const tot=num(g.entrada)+num(g.finValor)+num(g.parcelas)*num(g.valorParcela),dif=tot-resto;
+    if(Math.abs(dif)>=1)h+=dif>0?`<span>Juros que você vai ganhar</span><span class="pos">${brl(dif)}</span>`:`<span class="warn">Falta fechar a conta</span><span class="warn">${brl(-dif)}</span>`}
+   return `<h2 style="font-size:17px;margin-top:14px">Como você recebe</h2><div class="nums">${h}</div>`})()}`;return}
+ const lc=c.precoAnuncio-ct;
+ $('resumoCarro').innerHTML=`<div class="nums"><span>Valor pago</span><span>${brl(c.valorCompra)}</span><span>Preparação do carro</span><span>${brl(custoDesp(c))}</span><span>Custo de transferência</span><span>${brl(c.transf)}</span><span style="font-weight:800">Custo total</span><span>${brl(ct)}</span>${c.precoAnuncio?`<span>Margem se vender pelo anúncio</span><span class="${lc>=0?'pos':'neg'}">${brl(lc)}${ct?' ('+Math.round(lc/ct*100)+'%)':''}</span>`:'<span>Margem</span><span>coloque o preço de anúncio</span>'}</div>`;
+}
+
+/* ---------- FINANCEIRO ---------- */
+function financeiro(){
+ const r=resumoMes(mesSel);
+ const L=lancs().filter(l=>(l.data||'').startsWith(mesSel)).sort((a,b)=>b.data.localeCompare(a.data));
+ const porCat={};L.filter(l=>l.tipo==='saida').forEach(l=>porCat[l.cat]=(porCat[l.cat]||0)+num(l.valor));
+ const cats=Object.entries(porCat).sort((a,b)=>b[1]-a[1]),mx=Math.max(1,...cats.map(x=>x[1]));
+ const opts=ultimosMeses(12).reverse();
+ return `${finTabs('financeiro')}
+ <div class="row" style="justify-content:space-between"><div><h1>Financeiro</h1><p class="sub">Faturamento x lucro e as contas da loja.</p></div>
+ <div class="row"><select id="mesSel" aria-label="Mês" style="width:auto">${opts.map(k=>`<option value="${k}" ${k===mesSel?'selected':''}>${mesLongo(k)}</option>`).join('')}</select><button class="btn" data-a="novo-lanc">+ Lançamento</button></div></div>
+ <div class="grid">
+  <div class="card kpi hero"><div class="l">Faturamento</div><div class="v">${brl(r.fat)}</div><div class="s">${r.vend.length} vendas + outras entradas</div></div>
+  <div class="card kpi"><div class="l">Lucro nos carros</div><div class="v pos">${brl(r.lucroCarros)}</div><div class="s">venda − compra − preparação − custos da venda</div></div>
+  ${!taxOn()?'':`<div class="card kpi"><div class="l">Impostos</div><div class="v neg">${brl(r.imposto)}</div><div class="s">${pct(r.aliq)} ${baseLbl()} · <a href="#impostos" style="color:inherit">ajustar</a></div></div>`}
+  <div class="card kpi"><div class="l">Despesas da loja</div><div class="v neg">${brl(r.sai)}</div><div class="s">aluguel, contas, salários…</div></div>
+  <div class="card kpi"><div class="l">Lucro líquido</div><div class="v ${r.lucro>=0?'pos':'neg'}">${brl(r.lucro)}</div><div class="s">margem ${r.fat?Math.round(r.lucro/r.fat*100):0}% do faturamento</div></div>
+ </div>
+ <div class="two">
+ <div class="card"><h2>Carros vendidos no mês</h2>${r.vend.length?`<table class="stack"><thead><tr><th>Carro</th><th class="n">Venda</th><th class="n">Custo</th><th class="n">Custos venda</th>${taxOn()?'<th class="n">Imposto</th>':''}<th class="n">Lucro</th></tr></thead><tbody>${r.vend.map(c=>`<tr><td><a href="#" data-a="ver-carro" data-id="${esc(c.id)}" style="color:var(--blue2);font-weight:700">${esc(nomeCarro(c))}</a></td><td class="n">${brl(c.valorVenda)}</td><td class="n">${brl(custoTotal(c))}</td><td class="n">${brl(custoVenda(c))}</td>${taxOn()?`<td class="n">${brl(impostoCarro(c))}</td>`:''}<td class="n ${lucroCarro(c)>=0?'pos':'neg'}">${brl(lucroCarro(c))}</td></tr>`).join('')}</tbody></table>`:'<p class="sub" style="margin:0">Nenhuma venda neste mês. Marque um carro como vendido no Estoque.</p>'}
+ ${r.compras?`<p class="sub" style="margin:12px 0 0">Compras de carros no mês: <b>${brl(r.compras)}</b></p>`:''}</div>
+ <div class="card"><h2>Para onde foi o dinheiro</h2>${cats.length?`<div class="bars">${cats.map(([k,v])=>`<div class="bar" style="grid-template-columns:minmax(0,9em) minmax(0,1fr) 90px"><span>${esc(k)}</span><div class="tr"><div class="fa" style="width:${v/mx*100}%;background:var(--red)"></div></div><span class="v">${brl(v)}</span></div>`).join('')}</div>`:'<p class="sub" style="margin:0">Nenhuma despesa da loja lançada neste mês.</p>'}</div>
+ </div>
+ <div class="card" style="margin-top:16px"><h2>Lançamentos de ${mesLongo(mesSel)}</h2>
+ ${L.length?`<table class="stack"><thead><tr><th>Data</th><th>Descrição</th><th>Categoria</th><th class="n">Valor</th><th></th></tr></thead><tbody>${L.map(l=>`<tr><td>${dbr(l.data)}</td><td>${esc(l.desc||'—')}</td><td>${esc(l.cat)}</td><td class="n ${l.tipo==='entrada'?'pos':'neg'}">${l.tipo==='entrada'?'+':'−'} ${brl(l.valor)}</td><td class="n"><button class="btn g sm" data-a="edit-lanc" data-id="${esc(l.id)}">Editar</button></td></tr>`).join('')}</tbody></table>`:`<div class="empty">Nenhum lançamento.<div style="margin-top:10px"><button class="btn sm" data-a="novo-lanc">Lançar despesa ou receita</button></div></div>`}</div>`;
+}
+function finTabs(on){return `<div class="chips">${[['financeiro','Resumo do mês'],['contas','Contas a pagar e receber'],['impostos','Custos de venda e imposto']].map(([k,t])=>`<a class="chip ${on===k?'on':''}" href="#${k}" style="text-decoration:none;${on===k?'':'color:inherit'}">${t}</a>`).join('')}</div>`}
+function formLanc(l){
+ l=l||{tipo:'saida',data:hoje(),cat:CATS_S[0]};
+ const cats=l.tipo==='entrada'?CATS_E:CATS_S;
+ return `<h2>${l.id?'Editar lançamento':'Novo lançamento'}<button class="x-close" data-a="fechar" aria-label="Fechar">×</button></h2>
+ <p class="sub">Contas da loja. Compra, despesas e venda de cada carro ficam no Estoque.</p>
+ <form id="fl" data-id="${esc(l.id||'')}"><div class="chips"><button type="button" class="chip ${l.tipo==='saida'?'on':''}" data-a="tipo-lanc" data-id="saida">Saída (despesa)</button><button type="button" class="chip ${l.tipo==='entrada'?'on':''}" data-a="tipo-lanc" data-id="entrada">Entrada (receita)</button></div>
+ <input type="hidden" id="l_tipo" value="${esc(l.tipo)}"><div class="f">
+ <label>Valor (R$)<input id="l_valor" inputmode="decimal" required value="${l.valor?esc(l.valor):''}"></label>
+ <label>Data<input id="l_data" type="date" value="${esc(l.data)}"></label>
+ <label>Categoria<select id="l_cat">${(l.cat&&!cats.includes(l.cat)?[l.cat,...cats]:cats).map(c=>`<option ${c===l.cat?'selected':''}>${c}</option>`).join('')}</select></label>
+ <label class="w">Descrição<input id="l_desc" value="${esc(l.desc)}" placeholder="Ex.: Aluguel de dezembro"></label></div>
+ <div class="row" style="margin-top:16px;justify-content:space-between"><div>${l.id?`<button type="button" class="btn r" data-a="del-lanc" data-id="${esc(l.id)}">Excluir</button>`:''}</div><div class="row"><button type="button" class="btn g" data-a="fechar">Cancelar</button><button class="btn">Salvar</button></div></div></form>`;
+}
+
+/* ---------- AGENDA ---------- */
+function agItem(a){
+ const c=a.carroId&&carros().find(x=>x.id===a.carroId);
+ const dd=a.data===hoje()?'Hoje':dbr(a.data);
+ return `<div class="ag ${a.feito?'done':''}"><div><div class="h">${esc(a.hora||'')}</div><div class="d">${dd}</div></div>
+ <div class="x"><b>${esc(a.tipo)}</b>${a.cliente?' · '+esc(a.cliente):''}<div class="d">${esc([c?nomeCarro(c):'',a.tel,a.obs].filter(Boolean).join(' · '))}</div></div>
+ <div class="row"><button class="btn g sm" data-a="feito-ag" data-id="${esc(a.id)}" aria-label="${a.feito?'Desmarcar':'Marcar como feito'}">${a.feito?'Desfazer':'Feito'}</button><button class="btn g sm" data-a="edit-ag" data-id="${esc(a.id)}">Editar</button></div></div>`;
+}
+function agenda(){
+ const A=ags().slice().sort((a,b)=>(a.data+a.hora).localeCompare(b.data+b.hora));
+ const fut=A.filter(a=>a.data>=hoje()),pas=A.filter(a=>a.data<hoje()).reverse().slice(0,15);
+ const grupos={};fut.forEach(a=>(grupos[a.data]=grupos[a.data]||[]).push(a));
+ return `<div class="row" style="justify-content:space-between"><div><h1>Agenda</h1><p class="sub">Visitas, test drives, avaliações, cartório e pagamentos.</p></div><button class="btn" data-a="novo-ag">+ Compromisso</button></div>
+ ${Object.keys(grupos).length?Object.entries(grupos).map(([d,l])=>`<div class="card" style="margin-bottom:12px"><h2>${d===hoje()?'Hoje':pd(d).toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'})}</h2>${l.map(agItem).join('')}</div>`).join(''):`<div class="card empty"><b>Nenhum compromisso pela frente</b><div style="margin-top:10px"><button class="btn" data-a="novo-ag">Marcar compromisso</button></div></div>`}
+ ${pas.length?`<details class="card"><summary style="cursor:pointer;font-weight:700">Compromissos passados (${pas.length})</summary>${pas.map(agItem).join('')}</details>`:''}`;
+}
+function formAg(a){
+ a=a||{data:hoje(),hora:'10:00',tipo:AG_TIPOS[0]};
+ const cs=carros().filter(c=>c.status!=='vendido'||c.id===a.carroId);
+ return `<h2>${a.id?'Editar compromisso':'Novo compromisso'}<button class="x-close" data-a="fechar" aria-label="Fechar">×</button></h2>
+ <form id="fa" data-id="${esc(a.id||'')}"><div class="f">
+ <label>Data<input id="a_data" type="date" value="${esc(a.data)}" required></label>
+ <label>Hora<input id="a_hora" type="time" value="${esc(a.hora)}"></label>
+ <label>Tipo<select id="a_tipo">${AG_TIPOS.map(t=>`<option ${t===a.tipo?'selected':''}>${t}</option>`).join('')}</select></label>
+ <label>Cliente<input id="a_cliente" value="${esc(a.cliente)}"></label>
+ <label>Telefone / WhatsApp<input id="a_tel" type="tel" value="${esc(a.tel)}"></label>
+ <label>Carro<select id="a_carro"><option value="">Nenhum</option>${cs.map(c=>`<option value="${esc(c.id)}" ${c.id===a.carroId?'selected':''}>${esc(nomeCarro(c))}</option>`).join('')}</select></label>
+ <label class="w">Observações<input id="a_obs" value="${esc(a.obs)}"></label></div>
+ <div class="row" style="margin-top:16px;justify-content:space-between"><div>${a.id?`<button type="button" class="btn r" data-a="del-ag" data-id="${esc(a.id)}">Excluir</button>`:''}</div><div class="row"><button type="button" class="btn g" data-a="fechar">Cancelar</button><button class="btn">Salvar</button></div></div></form>`;
+}
+
+/* ---------- ASSISTENTE ---------- */
+let sample=null,pensando=false;
+const PERG=['Quanto lucrei este mês e no mês passado?','Quais carros estão parados há mais tempo e o que fazer?','Qual carro me deu mais lucro?','Quanto preciso vender para pagar as despesas da loja?','Onde estou gastando mais?','Quanto paguei de imposto nos últimos meses?'];
+function assistente(){
+ return `<h1>Assistente</h1><p class="sub">Pergunte sobre seus números em português, do jeito que você falaria.</p>
+ ${sample?'':`<div class="banner">O assistente precisa da sua permissão na primeira pergunta. Se não aparecer nada, abra esta página pelo Claude.</div>`}
+ <div class="chips">${PERG.map((p,i)=>`<button class="chip" data-a="perg" data-id="${i}">${p}</button>`).join('')}</div>
+ <div class="chat" id="chatbox">${chat.map(m=>`<div class="msg ${m.r}">${esc(m.t)}</div>`).join('')}${pensando?'<div class="msg a">Pensando…</div>':''}</div>
+ <form id="fq" class="row"><input id="q" placeholder="Ex.: quanto gastei com mecânica este ano?" style="flex:1" aria-label="Pergunta"><button class="btn" ${pensando?'disabled':''}>Perguntar</button></form>`;
+}
+function dadosParaIA(){
+ const cs=carros().map(c=>({carro:nomeCarro(c),placa:c.placa,situacao:c.status,compra:c.dataCompra,pago:num(c.valorCompra),despesas:(c.despesas||[]).map(d=>d.desc+' '+num(d.v)+' em '+d.d),custo_total:custoTotal(c),anuncio:num(c.precoAnuncio),dias_na_loja:c.status==='vendido'?dias(c.dataCompra,c.dataVenda):dias(c.dataCompra),venda:c.dataVenda,valor_venda:num(c.valorVenda),custos_venda:custoVenda(c),imposto:impostoCarro(c),lucro_liquido:lucroCarro(c)}));
+ const meses=ultimosMeses(12).map(k=>{const r=resumoMes(k);return{mes:k,faturamento:r.fat,lucro_carros:r.lucroCarros,despesas_loja:r.sai,outras_entradas:r.ent,impostos:r.imposto,aliquota_imposto_pct:Math.round(r.aliq*100)/100,lucro_liquido:r.lucro,vendas:r.vend.length}});
+ return JSON.stringify({hoje:hoje(),carros:cs,meses,lancamentos:lancs().map(l=>({data:l.data,tipo:l.tipo,categoria:l.cat,desc:l.desc,valor:num(l.valor)})),agenda:ags().filter(a=>a.data>=hoje()).map(a=>({data:a.data,hora:a.hora,tipo:a.tipo,cliente:a.cliente,obs:a.obs,feito:a.feito}))});
+}
+async function perguntar(q){
+ q=q.trim();if(!q||pensando)return;
+ if(!sample){chat.push({r:'u',t:q},{r:'a',t:'O assistente não está disponível nesta tela. Abra o sistema pelo Claude (claude.ai ou app) e permita o acesso quando ele pedir.'});render();return}
+ chat.push({r:'u',t:q});pensando=true;render();
+ const hist=chat.slice(-8).map(m=>({role:m.r==='u'?'user':'assistant',content:m.t}));
+ hist[hist.length-1].content=`Você é o assistente financeiro da B Motors, uma loja de carros seminovos que compra e vende carros. Responda em português do Brasil, simples e direto, como para o dono da loja que não é contador. Use R$ com pontos (R$ 45.000). Use só os dados abaixo; se faltar informação, diga o que ele precisa cadastrar. Seja curto (até 8 linhas), sem markdown, sem asteriscos.\n\nDADOS DA LOJA:\n${dadosParaIA()}\n\nPERGUNTA: ${q}`;
+ try{const r=await sample(hist,{modelTier:'default'});chat.push({r:'a',t:(r.text||'').replace(/\*\*/g,'')})}
+ catch(e){chat.push({r:'a',t:e&&e.code==='rate_limited'?'Muitas perguntas seguidas. Espere um minuto e tente de novo.':'Não consegui responder agora. Tente de novo.'})}
+ pensando=false;render();
+}
+
+/* ---------- folha (formulários) ---------- */
+let aberto=null;
+function abrir(html,tipo){aberto=tipo;$('box').innerHTML=html;$('sheet').classList.add('open');const f=$('box').querySelector('input:not([type=hidden]),select');f&&f.focus();if(tipo==='carro')atualizaResumoCarro()}
+function fechar(){aberto=null;$('sheet').classList.remove('open');$('box').innerHTML=''}
+function confirmar(txt,ok){abrir(`<h2>${esc(txt)}</h2><p class="sub">Isso não pode ser desfeito.</p><div class="row" style="justify-content:flex-end"><button class="btn g" data-a="fechar">Cancelar</button><button class="btn" style="background:var(--red)" id="okDel">Excluir</button></div>`,'conf');$('okDel').onclick=()=>{ok();fechar()}}
+$('sheet').addEventListener('click',e=>{if(e.target.id==='sheet')fechar()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&aberto)fechar()});
+
+/* ---------- CONTAS ---------- */
+const CATS_P=['Compra de carro (parcela)',...CATS_S];
+function contaItem(x){
+ const atras=!x.pago&&x.venc<hoje(),rec=x.tipo==='receber';
+ return `<div class="ag ${x.pago?'done':''}"><div><div class="h ${atras?'neg':''}">${x.venc===hoje()?'Hoje':dbr(x.venc).slice(0,5)}</div><div class="d">${atras?'atrasada':rec?'a receber':'a pagar'}</div></div>
+ <div class="x"><b class="${rec?'pos':'neg'}">${rec?'+':'−'} ${brl(x.valor)}</b> · ${esc(x.desc||'')}<div class="d">${esc([x.quem,x.cat].filter(Boolean).join(' · '))}</div></div>
+ <div class="row"><button class="btn ${x.pago?'g':''} sm" data-a="pagar-conta" data-id="${esc(x.id)}">${x.pago?'Desfazer':rec?'Recebi':'Paguei'}</button><button class="btn g sm" data-a="edit-conta" data-id="${esc(x.id)}">Editar</button></div></div>`;
+}
+function contasView(){
+ const C=contas().slice().sort((a,b)=>(a.venc||'').localeCompare(b.venc||''));
+ const ab=C.filter(x=>!x.pago),sum=(l,t)=>l.filter(x=>x.tipo===t).reduce((s,x)=>s+num(x.valor),0);
+ const venc=ab.filter(x=>x.venc<hoje()),sem=ab.filter(x=>x.venc>=hoje()&&x.venc<=addDias(7)),dep=ab.filter(x=>x.venc>addDias(7)),pg=C.filter(x=>x.pago).reverse().slice(0,20);
+ const bloco=(t,l)=>l.length?`<div class="card" style="margin-bottom:12px"><h2>${t}</h2>${l.map(contaItem).join('')}</div>`:'';
+ return `${finTabs('contas')}<div class="row" style="justify-content:space-between"><div><h1>Contas a pagar e receber</h1><p class="sub">O que ainda vai entrar e sair do caixa, com data.</p></div>
+ <div class="row"><button class="btn" data-a="nova-conta" data-id="receber" style="background:var(--green)">+ A receber</button><button class="btn" data-a="nova-conta" data-id="pagar" style="background:var(--red)">+ A pagar</button></div></div>
+ <div class="grid" style="margin-bottom:16px">
+ <div class="card kpi"><div class="l">A receber</div><div class="v pos">${brl(sum(ab,'receber'))}</div><div class="s">${ab.filter(x=>x.tipo==='receber').length} contas em aberto</div></div>
+ <div class="card kpi"><div class="l">A pagar</div><div class="v neg">${brl(sum(ab,'pagar'))}</div><div class="s">${ab.filter(x=>x.tipo==='pagar').length} contas em aberto</div></div>
+ <div class="card kpi"><div class="l">Saldo previsto</div><div class="v">${brl(sum(ab,'receber')-sum(ab,'pagar'))}</div><div class="s">a receber − a pagar</div></div>
+ <div class="card kpi"><div class="l">Atrasadas</div><div class="v ${venc.length?'neg':''}">${venc.length}</div><div class="s">${brl(venc.reduce((s,x)=>s+num(x.valor),0))}</div></div></div>
+ ${ab.length?bloco('Atrasadas',venc)+bloco('Próximos 7 dias',sem)+bloco('Mais para frente',dep):`<div class="card empty"><b>Nenhuma conta em aberto</b>Cadastre o aluguel, parcelas e repasses de financiamento para não esquecer.</div>`}
+ ${pg.length?`<details class="card"><summary style="cursor:pointer;font-weight:700">Já pagas e recebidas (${pg.length})</summary>${pg.map(contaItem).join('')}</details>`:''}`;
+}
+function formConta(x){
+ x=x||{tipo:'pagar',venc:hoje(),lancar:true,cat:CATS_P[1]};const rec=x.tipo==='receber';
+ return `<h2>${x.id?'Editar conta':rec?'Nova conta a receber':'Nova conta a pagar'}<button class="x-close" data-a="fechar" aria-label="Fechar">×</button></h2>
+ <form id="fct" data-id="${esc(x.id||'')}" data-tipo="${esc(x.tipo)}"><div class="f">
+ <label class="w">Descrição<input id="k2_desc" value="${esc(x.desc)}" required placeholder="${rec?'Ex.: Repasse do financiamento do Onix':'Ex.: Aluguel do pátio'}"></label>
+ <label>Valor (R$)<input id="k2_valor" inputmode="decimal" value="${num(x.valor)?esc(x.valor):''}" required></label>
+ <label>Vencimento<input id="k2_venc" type="date" value="${esc(x.venc)}"></label>
+ <label>${rec?'Quem vai pagar':'Para quem'}<input id="k2_quem" value="${esc(x.quem)}"></label>
+ ${rec?'':`<label>Categoria<select id="k2_cat">${(x.cat&&!CATS_P.includes(x.cat)?[x.cat,...CATS_P]:CATS_P).map(c=>`<option ${c===x.cat?'selected':''}>${c}</option>`).join('')}</select></label>`}
+ ${x.id?'':`<label>Repetir todo mês por<select id="k2_rep">${[1,2,3,6,12].map(n=>`<option value="${n}">${n===1?'Não repetir':n+' meses'}</option>`).join('')}</select></label>`}
+ ${rec?'':`<label class="w" style="display:flex;gap:10px;align-items:center;color:var(--ink)"><input type="checkbox" id="k2_lancar" style="width:22px;min-height:22px" ${x.lancar!==false?'checked':''}> Quando pagar, lançar como despesa da loja (entra no lucro do mês)</label>`}
+ </div><p class="sub" style="font-size:14px">${rec?'O dinheiro de venda de carro já conta no faturamento na data da venda. Aqui é só para lembrar de cobrar.':'Parcela de compra de carro não é despesa da loja: desmarque a opção acima nesse caso.'}</p>
+ <div class="row" style="margin-top:12px;justify-content:space-between"><div>${x.id?`<button type="button" class="btn r" data-a="del-conta" data-id="${esc(x.id)}">Excluir</button>`:''}</div><div class="row"><button type="button" class="btn g" data-a="fechar">Cancelar</button><button class="btn">Salvar</button></div></div></form>`;
+}
+function marcarConta(x){
+ const pago=!x.pago,n={...x,pago,pagoEm:pago?hoje():''};salvar('contas',n);
+ const lid='ct-'+x.id;
+ if(x.tipo==='pagar'&&x.lancar!==false&&x.cat!=='Compra de carro (parcela)'){
+  if(pago)salvar('lanc',{id:lid,tipo:'saida',cat:x.cat||'Outras despesas',desc:x.desc,valor:num(x.valor),data:hoje()});
+  else if(find('lanc',lid))apagar('lanc',lid)}
+ toast(pago?(x.tipo==='receber'?'Marcado como recebido':'Marcado como pago'):'Desfeito');
+}
+function vender(){
+ const L=carros().filter(c=>c.status!=='vendido');
+ abrir(`<h2>Qual carro você vendeu?<button class="x-close" data-a="fechar" aria-label="Fechar">×</button></h2>${L.length?`<div class="cars">${L.map(c=>`<button class="card car" data-a="vender-este" data-id="${esc(c.id)}"><div class="t">${esc(nomeCarro(c))}</div><div class="m">${esc([c.placa,c.cor].filter(Boolean).join(' · '))} · anúncio ${brl(c.precoAnuncio)}</div></button>`).join('')}</div>`:'<p class="sub">Nenhum carro no estoque.</p>'}`,'vender');
+}
+
+/* ---------- IMPOSTOS ---------- */
+function impostos(){
+ const k=cfg(),m=mesAtual(),r12=rbt12(m),a=aliqMes(m),f=FAIXAS.findIndex(x=>r12.v<=x[0]);
+ const meses=ultimosMeses(6).map(x=>({x,...resumoMes(x)}));
+ return `${finTabs('impostos')}
+ <h1>${taxOn()?'Imposto de '+pct(a)+' sobre as vendas':'Imposto desligado'}</h1>
+ <p class="sub">${!taxOn()?'Enquanto a loja não tiver CNPJ, o sistema não desconta imposto. Quando abrir, escolha abaixo como a loja paga.':k.regime==='simples'?'Calculado pela tabela do Simples Nacional (comércio), com base no que a loja faturou nos últimos 12 meses.':'Porcentagem informada por você '+baseLbl()+'.'} O sistema desconta isso sozinho de cada carro vendido e do lucro do mês.</p>
+ <div class="two" style="margin-top:0">
+ <form class="card" id="fcfg"><h2>Como a loja paga imposto</h2>
+  <div class="chips"><button type="button" class="chip ${k.regime==='nenhum'?'on':''}" data-a="regime" data-id="nenhum">Sem imposto (sem CNPJ)</button><button type="button" class="chip ${k.regime==='simples'?'on':''}" data-a="regime" data-id="simples">Simples Nacional (automático)</button><button type="button" class="chip ${k.regime==='fixo'?'on':''}" data-a="regime" data-id="fixo">Porcentagem do meu contador</button></div>
+  ${k.regime==='fixo'?`<div class="f"><label>Alíquota (%)<input id="k_aliquota" inputmode="decimal" value="${esc(String(k.aliquota).replace('.',','))}"></label>
+  <label>Cobrado sobre<select id="k_base"><option value="venda" ${k.base==='venda'?'selected':''}>Valor total da venda</option><option value="margem" ${k.base==='margem'?'selected':''}>Margem (venda − compra)</option></select></label></div>`:k.regime==='nenhum'?'':
+  `<div class="nums" style="margin-bottom:6px"><span>Faturamento dos últimos 12 meses${r12.est?' (estimado)':''}</span><span>${brl(r12.v)}</span><span>Faixa do Simples</span><span>${f<0?'acima do limite':(f+1)+'ª faixa'}</span><span>Alíquota efetiva este mês</span><span>${pct(a)}</span></div>
+  ${f<0?'<p class="neg" style="font-size:14px"><b>A loja passou de R$ 4,8 milhões em 12 meses, o limite do Simples.</b> Fale com seu contador e troque para "Porcentagem do meu contador".</p>':''}
+  ${r12.est?'<p class="sub" style="font-size:14px;margin:6px 0 0">Ainda não há 12 meses de dados, então o sistema estima o ano pela média dos meses que já existem.</p>':''}`}
+  <h2 style="margin-top:20px">Valores padrão</h2>
+  <div class="f"><label>Custo de transferência (R$)<input id="k_transfPadrao" inputmode="decimal" value="${k.transfPadrao||''}" placeholder="Ex.: 800"></label>
+  <label>Comissão do vendedor (%)<input id="k_comissaoPct" inputmode="decimal" value="${k.comissaoPct||''}" placeholder="0"></label></div>
+  <p class="sub" style="font-size:14px">A transferência já vem preenchida em todo carro novo e a comissão em toda venda. Dá para mudar em cada carro.</p>
+  <button class="btn">Salvar</button></form>
+ ${!taxOn()?'':`<div class="card"><h2>Imposto por mês</h2><table class="stack"><thead><tr><th>Mês</th><th class="n">Faturamento</th><th class="n">Alíquota</th><th class="n">Imposto</th></tr></thead><tbody>${meses.map(x=>`<tr><td>${mesNome(x.x)}</td><td class="n">${brl(x.fat)}</td><td class="n">${pct(x.aliq)}</td><td class="n neg">${brl(x.imposto)}</td></tr>`).join('')}</tbody></table>
+ <h2 style="margin-top:20px">Tabela do Simples (comércio)</h2><table><thead><tr><th>Faturamento em 12 meses</th><th class="n">Alíquota</th><th class="n">Dedução</th></tr></thead><tbody>${FAIXAS.map((x,i)=>`<tr style="${i===f&&k.regime==='simples'?'font-weight:800;color:var(--blue2)':''}"><td>até ${brl(x[0])}</td><td class="n">${pct(x[1])}</td><td class="n">${brl(x[2])}</td></tr>`).join('')}</tbody></table>
+ <p class="sub" style="font-size:13px;margin:8px 0 0">Alíquota efetiva = (faturamento 12 meses × alíquota − dedução) ÷ faturamento 12 meses.</p></div>`}</div>
+ <details class="card" style="margin-top:16px"><summary style="cursor:pointer;font-weight:700">Como funciona o imposto de uma loja de carros</summary>
+ <p><b>Simples Nacional.</b> A maioria das lojas pequenas começa aqui. Paga-se uma guia só por mês (o DAS), que junta todos os impostos. Pelo entendimento da Receita Federal, o imposto é sobre o <b>valor total da venda</b> do carro, e não só sobre o lucro. Começa em 4% e sobe conforme a loja fatura mais.</p>
+ <p><b>Atenção ao limite.</b> O Simples vale até R$ 4,8 milhões de faturamento em 12 meses. Como carro é caro, a loja chega lá rápido: 7 carros de R$ 60 mil por mês já dão uns R$ 5 milhões no ano.</p>
+ <p><b>Lucro Presumido.</b> Lojas maiores costumam ir para cá. Nele, a lei permite que alguns impostos sejam cobrados só sobre a margem (venda − compra), desde que cada carro tenha nota de entrada e de saída. É por isso que existe a opção "Margem".</p>
+ <p><b>ICMS.</b> É estadual e muitos estados dão redução para carro usado. No Simples ele já vem dentro do DAS.</p>
+ <p><b>Consignação</b> (vender carro de outra pessoa): conforme o contrato, o imposto pode ser só sobre a comissão.</p>
+ <p class="sub">Isto é uma estimativa para você acompanhar o lucro. Quem calcula a guia de verdade é o seu contador: peça a ele a alíquota da loja e coloque em "Porcentagem do meu contador".</p></details>`;
+}
+function salvarCfg(){const k=cfg();const o={...k,transfPadrao:num($('k_transfPadrao').value),comissaoPct:num($('k_comissaoPct').value)};
+ if($('k_aliquota')){o.aliquota=num($('k_aliquota').value);o.base=$('k_base').value}return o}
+
+const find=(col,id)=>(demo?DEMO[col]:S[col]).find(x=>x.id===id);
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,id=b.dataset.id;
+ if(b.tagName==='A')e.preventDefault();
+ const acts={
+  'demo-on':()=>{demo=true;render()},'demo-off':()=>{demo=false;render()},
+  'novo-carro':()=>abrir(formCarro(),'carro'),'ver-carro':()=>abrir(formCarro(find('carros',id)),'carro'),
+  'filtro':()=>{filtro=id;render()},
+  'add-desp':()=>{$('despList').insertAdjacentHTML('beforeend',despRow());const r=$('despList').lastElementChild;r.querySelector('input[list]').focus()},
+  'add-cv':()=>{$('cvList').insertAdjacentHTML('beforeend',cvRow());$('cvList').lastElementChild.querySelector('input').focus()},
+  'rm-desp':()=>{b.closest('.desp').remove();atualizaResumoCarro()},
+  'del-carro':()=>{const c=find('carros',id);confirmar('Excluir '+nomeCarro(c)+'?',()=>apagar('carros',id))},
+  'novo-lanc':()=>abrir(formLanc(),'lanc'),'edit-lanc':()=>abrir(formLanc(find('lanc',id)),'lanc'),
+  'tipo-lanc':()=>{const l={id:$('fl').dataset.id,tipo:id,valor:$('l_valor').value,data:$('l_data').value,desc:$('l_desc').value,cat:''};$('box').innerHTML=formLanc(l)},
+  'del-lanc':()=>confirmar('Excluir este lançamento?',()=>apagar('lanc',id)),
+  'novo-ag':()=>abrir(formAg(),'ag'),'edit-ag':()=>abrir(formAg(find('ag',id)),'ag'),
+  'feito-ag':()=>{const x=find('ag',id);salvar('ag',{...x,feito:!x.feito})},
+  'del-ag':()=>confirmar('Excluir este compromisso?',()=>apagar('ag',id)),
+  'perg':()=>perguntar(PERG[+id]),
+  'vender':vender,'vender-este':()=>abrir(formCarro({...find('carros',id),_vender:1}),'carro'),
+  'nova-conta':()=>abrir(formConta({tipo:id,venc:hoje(),lancar:true,cat:CATS_P[1]}),'conta'),'edit-conta':()=>abrir(formConta(find('contas',id)),'conta'),
+  'pagar-conta':()=>marcarConta(find('contas',id)),'del-conta':()=>confirmar('Excluir esta conta?',()=>apagar('contas',id)),
+  'regime':()=>{const o={...(document.getElementById('fcfg')?salvarCfg():cfg()),regime:id};salvar('config',o)},'fechar':fechar};
+ acts[a]&&acts[a]();
+});
+document.addEventListener('input',e=>{
+ if(e.target.id==='busca'){busca=e.target.value;const p=e.target.selectionStart;render();const i=$('busca');i.focus();i.setSelectionRange(p,p)}
+ else if(e.target.closest('#fc'))atualizaResumoCarro();
+});
+document.addEventListener('change',e=>{if(e.target.id==='mesSel'){mesSel=e.target.value;render()}else if(e.target.closest('#fc'))atualizaResumoCarro()});
+document.addEventListener('submit',e=>{
+ e.preventDefault();const f=e.target;
+ if(f.id==='fc'){const c=lerCarro();if(!c.marca||!c.modelo){toast('Preencha marca e modelo');return}
+  if(c.status==='vendido'&&!c.valorVenda){toast('Informe o valor da venda');return}
+  if(c.status==='vendido'&&c.troca){const t=c.troca,ex=t.id&&find('carros',t.id);
+   if(!ex){t.id=uid();salvar('carros',{id:t.id,marca:t.marca,modelo:t.modelo,ano:t.ano,placa:t.placa,status:'estoque',dataCompra:c.dataVenda,valorCompra:t.valor,transf:cfg().transfPadrao||0,despesas:[],obs:'Entrou na troca da venda do '+nomeCarro(c)});toast('Carro da troca entrou no estoque')}
+   else if(ex.status!=='vendido')salvar('carros',{...ex,marca:t.marca,modelo:t.modelo,ano:t.ano,placa:t.placa,valorCompra:t.valor})}
+  const novas=[];if(c.status==='vendido'){const g=pgtoDe(c),nm=nomeCarro(c);
+   if(g.tipo==='financiado'&&num(g.finValor))novas.push({id:'rec-'+c.id+'-f',desc:'Repasse do financiamento: '+nm,quem:'Banco',valor:num(g.finValor),venc:g.finData||c.dataVenda});
+   if(g.tipo==='parcelado')for(let i=0;i<num(g.parcelas);i++)novas.push({id:'rec-'+c.id+'-p'+(i+1),desc:'Parcela '+(i+1)+'/'+g.parcelas+': '+nm,quem:c.cliente||'',valor:num(g.valorParcela),venc:mesMais(g.primeira||mesMais(c.dataVenda,1),i)})}
+  contas().filter(x=>x.id.startsWith('rec-'+c.id)&&!x.pago&&!novas.some(n=>n.id===x.id)).forEach(x=>apagar('contas',x.id));
+  novas.forEach(n=>{const ex=find('contas',n.id);if(ex?.pago)return;salvar('contas',{...n,tipo:'receber',pago:false,carroId:c.id})});
+  salvar('carros',c);fechar();toast('Carro salvo')}
+ if(f.id==='fl'){const l={id:f.dataset.id||uid(),tipo:$('l_tipo').value,valor:num($('l_valor').value),data:$('l_data').value,cat:$('l_cat').value,desc:$('l_desc').value.trim()};if(!l.valor){toast('Informe o valor');return}salvar('lanc',l);fechar();toast('Lançamento salvo')}
+ if(f.id==='fa'){const a={id:f.dataset.id||uid(),data:$('a_data').value,hora:$('a_hora').value,tipo:$('a_tipo').value,cliente:$('a_cliente').value.trim(),tel:$('a_tel').value.trim(),carroId:$('a_carro').value,obs:$('a_obs').value.trim(),feito:find('ag',f.dataset.id)?.feito||false};salvar('ag',a);fechar();toast('Compromisso salvo')}
+ if(f.id==='fct'){const ex=find('contas',f.dataset.id),tipo=f.dataset.tipo,v=num($('k2_valor').value);if(!v){toast('Informe o valor');return}
+  const b={tipo,desc:$('k2_desc').value.trim(),valor:v,quem:$('k2_quem').value.trim(),cat:$('k2_cat')?.value||'',lancar:$('k2_lancar')?$('k2_lancar').checked:false};
+  if(ex)salvar('contas',{...ex,...b,venc:$('k2_venc').value});
+  else{const n=+($('k2_rep')?.value||1),[a,mm,d]=$('k2_venc').value.split('-').map(Number);for(let i=0;i<n;i++){const dt=new Date(a,mm-1+i,Math.min(d,28));const venc=i?dt.getFullYear()+'-'+String(dt.getMonth()+1).padStart(2,'0')+'-'+String(d>28?28:d).padStart(2,'0'):$('k2_venc').value;salvar('contas',{id:uid()+i,...b,desc:b.desc+(n>1?' ('+(i+1)+'/'+n+')':''),venc,pago:false})}}
+  fechar();toast('Conta salva')}
+ if(f.id==='fcfg'){salvar('config',salvarCfg());toast('Configuração salva')}
+ if(f.id==='fq'){const q=$('q').value;$('q').value='';perguntar(q)}
+});
+
+/* ---------- iniciar ---------- */
+async function iniciar(){
+ route();
+ const t=setTimeout(()=>{if(!loaded)usarLocal()},10000);
+ try{
+  if(!window.claude?.use)throw 0;
+  const [d,u]=await Promise.all([claude.use('db'),claude.use('user')]);
+  claude.use('sample').then(s=>{sample=s;if(view==='assistente')render()}).catch(()=>{});
+  if(!d||!u)throw 0;
+  const id=await u.id();if(!id)throw 0;
+  db=d;base='data/users/'+id+'/lists/';
+  const got={};
+  ['carros','lanc','ag','config','contas'].forEach(k=>db.collection('data/users/'+id+'/lists/'+k).onSnapshot(snap=>{
+   S[k]=snap.docs.map(x=>({...x.data(),id:x.id}));got[k]=1;
+   if(Object.keys(got).length===5&&!loaded){loaded=true;clearTimeout(t)}
+   if(loaded&&!aberto)render();
+  },err=>{if(!loaded){clearTimeout(t);usarLocal()}}));
+ }catch(e){clearTimeout(t);usarLocal()}
+}
+function usarLocal(){
+ db=null;try{const x=JSON.parse(localStorage.getItem(LKEY)||'null');if(x)S={carros:x.carros||[],lanc:x.lanc||[],ag:x.ag||[],config:x.config||[],contas:x.contas||[]}}catch(e){}
+ loaded=true;render();
+ toast('Salvando só neste aparelho');
+}
+iniciar();
+}
+</script>
+</body>
+</html>
